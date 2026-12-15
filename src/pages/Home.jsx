@@ -5,6 +5,17 @@ import '../css/main.css';
 import '../css/hero.css';
 import '../css/home.css';
 
+const UKG_SLIDER_CARDS = [
+  { id: 1, src: '/images/ukg-slider/card-01.webp', alt: 'Shree Jagdamba School Class UKG - Curiosity in Every Step' },
+  { id: 2, src: '/images/ukg-slider/card-02.webp', alt: 'Shree Jagdamba School Class UKG - Shining With Pride Daily' },
+  { id: 3, src: '/images/ukg-slider/card-03.webp', alt: 'Shree Jagdamba School Class UKG - Joyful Learning' },
+  { id: 4, src: '/images/ukg-slider/card-04.webp', alt: 'Shree Jagdamba School Class UKG - Bright Future' },
+  { id: 5, src: '/images/ukg-slider/card-05.webp', alt: 'Shree Jagdamba School Class UKG - Growing Together' },
+  { id: 6, src: '/images/ukg-slider/card-06.webp', alt: 'Shree Jagdamba School Class UKG - Creative Minds' },
+  { id: 7, src: '/images/ukg-slider/card-07.webp', alt: 'Shree Jagdamba School Class UKG - Learning With Smiles' },
+  { id: 8, src: '/images/ukg-slider/card-08.webp', alt: 'Shree Jagdamba School Class UKG - Every Page Sparks Growth' }
+];
+
 function Counter({ target, duration = 2000 }) {
   const [count, setCount] = useState(0);
   const counterRef = useRef(null);
@@ -224,19 +235,33 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          <img src="/images/stikers/student_nursary.webp" alt="Shree Jagdamba Convent School Nursery Students" width="3165" height="1197" style={{ width: '100%', height: 'auto', display: 'block', margin: '2rem 0 0', padding: 0 }} loading="lazy" />
-          <div className="quote-bar quote-bar-green" style={{
-            background: 'linear-gradient(135deg, #064e3b 0%, #0d5e3a 100%)',
-            color: 'white',
-            textAlign: 'center',
-            padding: '20px 15px',
-            margin: '0 0 20px 0',
-            fontSize: '1.3rem',
-            fontWeight: 600,
-            fontFamily: "'Georgia', serif",
-            letterSpacing: '0.5px'
-          }}>
-            🚀 Not just teaching, but building the future
+          <div className="ukg-showcase-card">
+            <div className="ukg-ribbon-viewport" aria-label="Class UKG Students Showcase">
+              <div className="ukg-ribbon-fade-left" aria-hidden="true"></div>
+              <div className="ukg-ribbon-fade-right" aria-hidden="true"></div>
+              <div className="ukg-ribbon-track">
+                {[...UKG_SLIDER_CARDS, ...UKG_SLIDER_CARDS].map((card, idx) => (
+                  <div
+                    key={`${card.id}-${idx}`}
+                    className="ukg-ribbon-slide"
+                    aria-hidden={idx >= UKG_SLIDER_CARDS.length}
+                  >
+                    <img
+                      src={card.src}
+                      alt={idx < UKG_SLIDER_CARDS.length ? card.alt : ''}
+                      width="720"
+                      height="900"
+                      loading="eager"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="quote-bar quote-bar-green ukg-showcase-quote">
+              🚀 Not just teaching, but building the future
+            </div>
           </div>
 
           {/* Animated Features Grid */}
