@@ -109,17 +109,24 @@ export default function Home() {
             </Link>
           </div>
           <div className="session-highlight" style={{
-            display: 'inline-block',
-            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2))',
-            border: '1px solid rgba(99, 102, 241, 0.3)',
-            padding: '0.3rem 1rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25))',
+            border: '1px solid rgba(139, 92, 246, 0.4)',
+            padding: '0.35rem 1.1rem',
             borderRadius: '50px',
             fontSize: '0.85rem',
-            color: '#a5b4fc',
+            color: '#c7d2fe',
             marginTop: '1.5rem',
             animation: 'pulse-glow 3s ease-in-out infinite'
           }}>
-            📅 Session 2026-27
+            <span>📅 Session 2026-27</span>
+            <span>•</span>
+            <Link to="/progress" style={{ color: '#fde047', textDecoration: 'none', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span>📝 October Major Test Results Out!</span>
+              <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
+            </Link>
           </div>
         </motion.div>
       </section>

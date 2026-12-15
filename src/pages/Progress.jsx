@@ -15,8 +15,9 @@ const CLASSES_DATA = [
     totalStudents: 27,
     incharge: 'Mrs. Renu',
     description: 'Foundational literacy, mathematics, creative activities, and environmental awareness.',
-    majorTestPdf: '/pdf/major_test/Class_1St_Report_Card.pdf',
-    majorTestPdfName: 'Class 1st Major Test Report Card'
+    majorTestPdf: '/pdf/major_test/october/Oct_Class_1st_Report_Cards_8perPage.pdf',
+    septemberMajorTestPdf: '/pdf/major_test/Class_1St_Report_Card.pdf',
+    majorTestPdfName: 'Class 1st October Major Test Report Card'
   },
   {
     key: 'class2',
@@ -24,11 +25,12 @@ const CLASSES_DATA = [
     name: 'Class 2',
     grade: '2nd Grade',
     icon: 'fa-pencil-alt',
-    totalStudents: 15,
+    totalStudents: 14,
     incharge: 'Mr. Kanhaiya Lal',
     description: 'Primary language comprehension, numeracy skills, general science, and arts.',
-    majorTestPdf: '/pdf/major_test/Class_2nd_Report_Card.pdf',
-    majorTestPdfName: 'Class 2nd Major Test Report Card'
+    majorTestPdf: '/pdf/major_test/october/Oct_Class_2nd_Report_Cards_8perPage.pdf',
+    septemberMajorTestPdf: '/pdf/major_test/Class_2nd_Report_Card.pdf',
+    majorTestPdfName: 'Class 2nd October Major Test Report Card'
   },
   {
     key: 'class3',
@@ -39,8 +41,9 @@ const CLASSES_DATA = [
     totalStudents: 23,
     incharge: 'Mr. Kanhaiya Lal',
     description: 'Intermediate primary curriculum, structured science & social studies, mathematics.',
-    majorTestPdf: '/pdf/major_test/Class_3Rd_Report_Card.pdf',
-    majorTestPdfName: 'Class 3rd Major Test Report Card'
+    majorTestPdf: '/pdf/major_test/october/Oct_Class_3rd_Report_Cards_8perPage.pdf',
+    septemberMajorTestPdf: '/pdf/major_test/Class_3Rd_Report_Card.pdf',
+    majorTestPdfName: 'Class 3rd October Major Test Report Card'
   },
   {
     key: 'class4',
@@ -51,8 +54,9 @@ const CLASSES_DATA = [
     totalStudents: 23,
     incharge: 'Mr. Chandan Singh',
     description: 'Advanced primary learning, problem solving, English grammar, and environmental science.',
-    majorTestPdf: '/pdf/major_test/Class_4th_5th_Report_Cards.pdf',
-    majorTestPdfName: 'Class 4th & 5th Major Test Report Card'
+    majorTestPdf: '/pdf/major_test/october/Oct_Class_4th_5th_Report_Cards_8perPage.pdf',
+    septemberMajorTestPdf: '/pdf/major_test/Class_4th_5th_Report_Cards.pdf',
+    majorTestPdfName: 'Class 4th & 5th October Major Test Report Card'
   },
   {
     key: 'class5',
@@ -60,57 +64,93 @@ const CLASSES_DATA = [
     name: 'Class 5',
     grade: '5th Grade',
     icon: 'fa-user-graduate',
-    totalStudents: 3,
+    totalStudents: 4,
     incharge: 'Mr. Chandan Singh',
     description: 'Senior primary board preparation, leadership, comprehensive assessment, and sports.',
-    majorTestPdf: '/pdf/major_test/Class_4th_5th_Report_Cards.pdf',
-    majorTestPdfName: 'Class 4th & 5th Major Test Report Card'
+    majorTestPdf: '/pdf/major_test/october/Oct_Class_4th_5th_Report_Cards_8perPage.pdf',
+    septemberMajorTestPdf: '/pdf/major_test/Class_4th_5th_Report_Cards.pdf',
+    majorTestPdfName: 'Class 4th & 5th October Major Test Report Card'
   },
 ];
 
-// Subjects setup matching official school report card
-const REPORT_SUBJECTS = [
-  {
-    name: 'Mathematics',
-    hyWrittenMax: 30,
-    hyOralMax: 70,
-    hyTotalMax: 100,
-    yrWrittenMax: 30,
-    yrOralMax: 70,
-    yrTotalMax: 100,
-    totalMax: 200
-  },
-  {
-    name: 'Hindi',
-    hyWrittenMax: 30,
-    hyOralMax: 70,
-    hyTotalMax: 100,
-    yrWrittenMax: 30,
-    yrOralMax: 70,
-    yrTotalMax: 100,
-    totalMax: 200
-  },
-  {
-    name: 'English',
-    hyWrittenMax: 15,
-    hyOralMax: 35,
-    hyTotalMax: 50,
-    yrWrittenMax: 15,
-    yrOralMax: 35,
-    yrTotalMax: 50,
-    totalMax: 100
-  },
-  {
-    name: 'EVS',
-    hyWrittenMax: 50,
-    hyOralMax: null,
-    hyTotalMax: 50,
-    yrWrittenMax: 50,
-    yrOralMax: null,
-    yrTotalMax: 50,
-    totalMax: 100
+const UKG_PDFS = {
+  reportCards: '/pdf/major_test/october/Oct_UKG_Report_Cards_8perPage.pdf',
+  simpleList: '/pdf/major_test/october/Oct_UKG_Simple_List.pdf',
+};
+
+// Marking Schemes matching official Class 1–5 school structure
+const MAIN_SCHEME_1_2 = {
+  test1Max: 10,
+  test2Max: 10,
+  test3Max: 10,
+  totalTestMax: 30,
+  hyWrittenMax: 35,
+  hyOralMax: 35,
+  hyTotalMax: 70,
+  yrWrittenMax: 50,
+  yrOralMax: 50,
+  yrTotalMax: 100,
+  totalMax: 200
+};
+
+const MAIN_SCHEME_3_5 = {
+  test1Max: 10,
+  test2Max: 10,
+  test3Max: 10,
+  totalTestMax: 30,
+  hyWrittenMax: 50,
+  hyOralMax: 20,
+  hyTotalMax: 70,
+  yrWrittenMax: 80,
+  yrOralMax: 20,
+  yrTotalMax: 100,
+  totalMax: 200
+};
+
+const CO_SCHOLASTIC_SCHEME = {
+  test1Max: 5,
+  test2Max: 5,
+  test3Max: 5,
+  totalTestMax: 15,
+  hyWrittenMax: 15,
+  hyOralMax: 20,
+  hyTotalMax: 35,
+  yrWrittenMax: 20,
+  yrOralMax: 30,
+  yrTotalMax: 50,
+  totalMax: 100
+};
+
+const SUBJECT_LABELS = {
+  mathematics: 'Mathematics',
+  maths: 'Mathematics',
+  hindi: 'Hindi',
+  english: 'English',
+  evs: 'EVS'
+};
+
+function formatSubjectTitle(key) {
+  const lower = String(key || '').toLowerCase();
+  if (SUBJECT_LABELS[lower]) return SUBJECT_LABELS[lower];
+  return lower.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function renderSubjectIcon(name) {
+  const lower = String(name || '').toLowerCase();
+  if (lower === 'mathematics') {
+    return <span className="sub-icon-badge math-bg">+-<br/>*x</span>;
   }
-];
+  if (lower === 'hindi') {
+    return <span className="sub-icon-badge hindi-bg">अ</span>;
+  }
+  if (lower === 'english') {
+    return <span className="sub-icon-badge eng-bg">Eng</span>;
+  }
+  if (lower === 'evs') {
+    return <span className="sub-icon-badge evs-bg">🌿</span>;
+  }
+  return <span className="sub-icon-badge eng-bg">{String(name || 'S').slice(0, 3)}</span>;
+}
 
 // Helper to parse numeric values safely
 function parseMark(val) {
@@ -119,10 +159,65 @@ function parseMark(val) {
   return isNaN(num) ? null : num;
 }
 
+// Resolve subjects & marking scheme dynamically per class
+function getClassSubjects(classNumber, classExamData, examConfig) {
+  const classKey = `class${classNumber}`;
+  const mainScheme = Number(classNumber) <= 2 ? MAIN_SCHEME_1_2 : MAIN_SCHEME_3_5;
+  const cfgClass = examConfig?.classes?.[classKey];
+
+  let mainKeys = Array.isArray(cfgClass?.main_subjects) && cfgClass.main_subjects.length > 0
+    ? cfgClass.main_subjects.map(s => s.toLowerCase())
+    : (Number(classNumber) === 1 ? ['mathematics', 'hindi', 'english'] : ['mathematics', 'hindi', 'english', 'evs']);
+
+  // Keep consistent display order: Mathematics, Hindi, English, EVS
+  const preferredOrder = ['mathematics', 'hindi', 'english', 'evs'];
+  mainKeys = [
+    ...preferredOrder.filter(k => mainKeys.includes(k)),
+    ...mainKeys.filter(k => !preferredOrder.includes(k))
+  ];
+
+  // Auto-include EVS for Class 1 if any exam/test data contains non-null EVS marks
+  if (Number(classNumber) === 1 && !mainKeys.includes('evs') && classExamData) {
+    const lists = [classExamData.test1, classExamData.test2, classExamData.test3, classExamData.halfYearly, classExamData.yearly];
+    const hasEvsData = lists.some(list =>
+      Array.isArray(list) && list.some(item =>
+        parseMark(item?.evs ?? item?.evs_written ?? item?.evs_oral) !== null
+      )
+    );
+    if (hasEvsData) {
+      mainKeys.push('evs');
+    }
+  }
+
+  const coKeys = Array.isArray(cfgClass?.co_scholastic_subjects)
+    ? cfgClass.co_scholastic_subjects.map(s => s.toLowerCase()).filter(k => !mainKeys.includes(k))
+    : [];
+
+  return [
+    ...mainKeys.map(key => ({ key, name: formatSubjectTitle(key), isCoScholastic: false, ...mainScheme })),
+    ...coKeys.map(key => ({ key, name: formatSubjectTitle(key), isCoScholastic: true, ...CO_SCHOLASTIC_SCHEME }))
+  ];
+}
+
+function hasAnySubjectMarkInList(list, subjectsList) {
+  if (!Array.isArray(list) || list.length === 0) return false;
+  return list.some(item =>
+    subjectsList.some(sub => {
+      const k = sub.key;
+      const alt = k === 'mathematics' ? 'maths' : k;
+      return (
+        parseMark(item?.[`${k}_written`] ?? item?.[`${alt}_written`] ?? item?.[k]?.written ?? item?.[alt]?.written ?? item?.[k] ?? item?.[alt]) !== null ||
+        parseMark(item?.[`${k}_oral`] ?? item?.[`${alt}_oral`] ?? item?.[k]?.oral ?? item?.[alt]?.oral) !== null
+      );
+    })
+  );
+}
+
 // Compute real marks for a student dynamically based on loaded exam files
-function computeStudentMarks(student, classExamData, allClassStudents = []) {
+function computeStudentMarks(student, classExamData, allClassStudents = [], examConfig = null) {
   if (!student) return null;
   const roll = student.rollNo;
+  const subjectsList = getClassSubjects(student.classNumber, classExamData, examConfig);
 
   const normalizeName = (s) => {
     if (!s) return '';
@@ -154,17 +249,27 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
   const hyData = findRecord(classExamData?.halfYearly);
   const yrData = findRecord(classExamData?.yearly);
 
-  let anyMarkPresent = false;
-  let examObtained = 0;
-  let examConductedMax = 0;
-  let testObtained = 0;
-  let testConductedMax = 0;
+  const hasClassT1 = hasAnySubjectMarkInList(classExamData?.test1, subjectsList);
+  const hasClassT2 = hasAnySubjectMarkInList(classExamData?.test2, subjectsList);
+  const hasClassT3 = hasAnySubjectMarkInList(classExamData?.test3, subjectsList);
+  const hasClassHY = hasAnySubjectMarkInList(classExamData?.halfYearly, subjectsList);
+  const hasClassYR = hasAnySubjectMarkInList(classExamData?.yearly, subjectsList);
 
-  const subjectsData = REPORT_SUBJECTS.map((sub) => {
-    const key = sub.name.toLowerCase(); // 'mathematics', 'hindi', 'english', 'evs'
+  let anyMarkPresent = false;
+  let grandObtained = 0;
+  let conductedMax = 0;
+  let totalTestsSum = 0;
+  let totalTestsMax = 0;
+  let totalHySum = 0;
+  let totalHyMax = 0;
+  let totalYrSum = 0;
+  let totalYrMax = 0;
+
+  const subjectsData = subjectsList.map((sub) => {
+    const key = sub.key;
     const mathsKey = key === 'mathematics' ? 'maths' : key;
 
-    // 3 Periodic Tests (10 Marks each - Written only)
+    // 3 Periodic Tests (10 Marks each for main, 5 each for co-scholastic)
     const t1 = parseMark(t1Data?.[`${key}_written`] ?? t1Data?.[`${mathsKey}_written`] ?? t1Data?.[key] ?? t1Data?.[mathsKey]);
     const t2 = parseMark(t2Data?.[`${key}_written`] ?? t2Data?.[`${mathsKey}_written`] ?? t2Data?.[key] ?? t2Data?.[mathsKey]);
     const t3 = parseMark(t3Data?.[`${key}_written`] ?? t3Data?.[`${mathsKey}_written`] ?? t3Data?.[key] ?? t3Data?.[mathsKey]);
@@ -172,10 +277,12 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
     if (t1 !== null || t2 !== null || t3 !== null) {
       totalT = (t1 || 0) + (t2 || 0) + (t3 || 0);
       anyMarkPresent = true;
+      totalTestsSum += totalT;
     }
-    if (t1 !== null) { testObtained += t1; testConductedMax += 10; }
-    if (t2 !== null) { testObtained += t2; testConductedMax += 10; }
-    if (t3 !== null) { testObtained += t3; testConductedMax += 10; }
+    totalTestsMax += sub.totalTestMax;
+    if (hasClassT1) conductedMax += sub.test1Max;
+    if (hasClassT2) conductedMax += sub.test2Max;
+    if (hasClassT3) conductedMax += sub.test3Max;
 
     // Half Yearly (Written & Oral)
     const hyW = parseMark(hyData?.[`${key}_written`] ?? hyData?.[`${mathsKey}_written`] ?? hyData?.[key]?.written ?? hyData?.[mathsKey]?.written ?? hyData?.[key]);
@@ -186,9 +293,10 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
     if (hyW !== null || hyO !== null) {
       hyT = (hyW || 0) + (hyO || 0);
       anyMarkPresent = true;
-      examObtained += hyT;
-      examConductedMax += sub.hyTotalMax;
+      totalHySum += hyT;
     }
+    totalHyMax += sub.hyTotalMax;
+    if (hasClassHY) conductedMax += sub.hyTotalMax;
 
     // Yearly (Written & Oral)
     const yrW = parseMark(yrData?.[`${key}_written`] ?? yrData?.[`${mathsKey}_written`] ?? yrData?.[key]?.written ?? yrData?.[mathsKey]?.written ?? yrData?.[key]);
@@ -199,26 +307,31 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
     if (yrW !== null || yrO !== null) {
       yrT = (yrW || 0) + (yrO || 0);
       anyMarkPresent = true;
-      examObtained += yrT;
-      examConductedMax += sub.yrTotalMax;
+      totalYrSum += yrT;
     }
+    totalYrMax += sub.yrTotalMax;
+    if (hasClassYR) conductedMax += sub.yrTotalMax;
 
-    // Subject SubTotal
+    // Subject Grand Total = Tests + Half Yearly + Yearly
     let subTotal = null;
     if (hyT !== null || yrT !== null) {
-      subTotal = (hyT || 0) + (yrT || 0);
+      subTotal = (totalT || 0) + (hyT || 0) + (yrT || 0);
+      grandObtained += subTotal;
+    } else if (totalT !== null) {
+      grandObtained += totalT;
     }
 
     return {
       name: sub.name,
+      isCoScholastic: sub.isCoScholastic,
       test1: t1,
-      test1Max: 10,
+      test1Max: sub.test1Max,
       test2: t2,
-      test2Max: 10,
+      test2Max: sub.test2Max,
       test3: t3,
-      test3Max: 10,
+      test3Max: sub.test3Max,
       totalTest: totalT,
-      totalTestMax: 30,
+      totalTestMax: sub.totalTestMax,
       hyWritten: hyW,
       hyWrittenMax: sub.hyWrittenMax,
       hyOral: hyO,
@@ -236,13 +349,13 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
     };
   });
 
-  const hasExams = examConductedMax > 0;
-  const totalObtained = hasExams ? examObtained : null;
-  const totalConductedMax = hasExams ? examConductedMax : 0;
-  const maxMarks = 600;
+  const hasExams = hasClassHY || hasClassYR;
+  const maxMarks = subjectsData.reduce((acc, s) => acc + s.totalMax, 0);
+  const totalObtained = hasExams ? grandObtained : null;
+  const totalConductedMax = hasExams ? conductedMax : 0;
 
-  // Percentage is not calculated for periodic tests (only for comprehensive exams)
-  const percentage = hasExams && totalConductedMax > 0
+  // Percentage is not calculated for periodic tests alone (only once Half Yearly or Yearly is conducted)
+  const percentage = hasExams && totalConductedMax > 0 && totalObtained !== null
     ? parseFloat(((totalObtained / totalConductedMax) * 100).toFixed(2))
     : null;
 
@@ -259,10 +372,10 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
 
   // Calculate Rank among students who have marks in this class
   let displayRank = student.rank || '—';
-  if (hasExams && allClassStudents.length > 0) {
+  if (hasExams && allClassStudents.length > 0 && totalObtained !== null) {
     const studentsWithMarks = allClassStudents
-      .map(s => computeStudentMarks(s, classExamData))
-      .filter(res => res && res.hasMarks && res.totalObtained !== null)
+      .map(s => computeStudentMarks(s, classExamData, [], examConfig))
+      .filter(res => res && res.hasExams && res.totalObtained !== null)
       .sort((a, b) => (b.totalObtained || 0) - (a.totalObtained || 0));
 
     const rankIdx = studentsWithMarks.findIndex(r => r.totalObtained === totalObtained);
@@ -276,8 +389,16 @@ function computeStudentMarks(student, classExamData, allClassStudents = []) {
   return {
     hasMarks: anyMarkPresent,
     hasExams,
+    hasClassHY,
+    hasClassYR,
     subjectsData,
-    totalObtained: anyMarkPresent ? totalObtained : null,
+    totalTestsSum: anyMarkPresent ? totalTestsSum : null,
+    totalTestsMax,
+    totalHySum: hasClassHY ? totalHySum : null,
+    totalHyMax,
+    totalYrSum: hasClassYR ? totalYrSum : null,
+    totalYrMax,
+    totalObtained,
     totalConductedMax,
     maxMarks,
     percentage,
@@ -297,6 +418,7 @@ export default function Progress() {
   // Data & Filter State
   const [allStudents, setAllStudents] = useState([]);
   const [classExamData, setClassExamData] = useState({});
+  const [examConfig, setExamConfig] = useState(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('roll-asc');
@@ -323,6 +445,10 @@ export default function Progress() {
       try {
         const classNums = [1, 2, 3, 4, 5];
         const examMap = {};
+
+        const configPromise = fetch(`/json/exam_config.json?v=${Date.now()}`)
+          .then(res => (res.ok ? res.json() : null))
+          .catch(() => null);
 
         const promises = classNums.map(async (num) => {
           const cKey = `class${num}`;
@@ -376,7 +502,8 @@ export default function Progress() {
           });
         });
 
-        const results = await Promise.all(promises);
+        const [configData, ...results] = await Promise.all([configPromise, ...promises]);
+        setExamConfig(configData);
         setAllStudents(results.flat());
         setClassExamData(examMap);
       } catch (error) {
@@ -556,6 +683,46 @@ export default function Progress() {
                 </p>
               </div>
 
+              {/* Major Test Overview & UKG Download Card */}
+              <div className="portal-test-overview-card">
+                <div className="test-overview-info">
+                  <div className="test-overview-badge">
+                    <span className="live-pulse"></span>
+                    <i className="fas fa-file-invoice"></i>
+                    <span>MAJOR TEST REPORT CARDS • SESSION 2026-27</span>
+                  </div>
+                  <h2 className="test-overview-title">
+                    Official October (Latest) & September Report Cards
+                  </h2>
+                  <p className="test-overview-desc">
+                    Printable 8-per-page colored cards with student photos, subject marks, percentage, and ranks. Select your class below to open October or September test PDFs.
+                  </p>
+                </div>
+                <div className="test-overview-ukg-actions">
+                  <span className="ukg-label">UKG Class:</span>
+                  <a
+                    href={UKG_PDFS.reportCards}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ukg-quick-btn cards"
+                    title="Download UKG October Report Cards PDF"
+                  >
+                    <i className="fas fa-file-pdf"></i>
+                    <span>UKG Report Cards (Oct)</span>
+                  </a>
+                  <a
+                    href={UKG_PDFS.simpleList}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ukg-quick-btn list"
+                    title="Download UKG October Summary List PDF"
+                  >
+                    <i className="fas fa-list-ol"></i>
+                    <span>UKG Summary List</span>
+                  </a>
+                </div>
+              </div>
+
               {loading ? (
                 <div className="portal-empty-state">
                   <i className="fas fa-spinner fa-spin portal-empty-icon"></i>
@@ -610,19 +777,36 @@ export default function Progress() {
                             <span>Open {cls.name} Students</span>
                             <i className="fas fa-arrow-right"></i>
                           </button>
-                          {cls.majorTestPdf && (
-                            <a
-                              href={cls.majorTestPdf}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="class-card-pdf-link"
-                              onClick={(e) => e.stopPropagation()}
-                              title={`Open ${cls.name} Major Test PDF`}
-                            >
-                              <i className="fas fa-file-pdf"></i>
-                              <span>Major Test Report PDF</span>
-                            </a>
-                          )}
+                          
+                          <div className="class-card-pdf-grid">
+                            {cls.majorTestPdf && (
+                              <a
+                                href={cls.majorTestPdf}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="class-pdf-btn oct"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Open ${cls.name} October Major Test PDF`}
+                              >
+                                <i className="fas fa-file-pdf"></i>
+                                <span>Oct Test PDF</span>
+                                <span className="pdf-tag-new">NEW</span>
+                              </a>
+                            )}
+                            {cls.septemberMajorTestPdf && (
+                              <a
+                                href={cls.septemberMajorTestPdf}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="class-pdf-btn sep"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Open ${cls.name} September Major Test PDF`}
+                              >
+                                <i className="fas fa-file-pdf"></i>
+                                <span>Sep Test PDF</span>
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </motion.div>
                     );
@@ -663,11 +847,24 @@ export default function Progress() {
                       href={currentClassObj.majorTestPdf}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="portal-top-pdf-btn"
-                      title={`Open ${currentClassObj.name} Major Test Official PDF`}
+                      className="portal-top-pdf-btn oct"
+                      title={`Open ${currentClassObj.name} October Major Test Official PDF`}
                     >
                       <i className="fas fa-file-pdf"></i>
-                      <span>Major Test PDF</span>
+                      <span>Oct Test PDF</span>
+                      <span className="pdf-tag-new">NEW</span>
+                    </a>
+                  )}
+                  {currentClassObj.septemberMajorTestPdf && (
+                    <a
+                      href={currentClassObj.septemberMajorTestPdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="portal-top-pdf-btn sep"
+                      title={`Open ${currentClassObj.name} September Major Test Official PDF`}
+                    >
+                      <i className="fas fa-file-pdf"></i>
+                      <span>Sep Test PDF</span>
                     </a>
                   )}
                   <div className="portal-breadcrumb-tag">
@@ -688,7 +885,7 @@ export default function Progress() {
               </div>
 
               {/* Major Test PDF Download/View Banner for Parents */}
-              {currentClassObj.majorTestPdf && (
+              {(currentClassObj.majorTestPdf || currentClassObj.septemberMajorTestPdf) && (
                 <div className="class-major-pdf-banner">
                   <div className="class-major-pdf-icon">
                     <i className="fas fa-file-pdf"></i>
@@ -696,33 +893,68 @@ export default function Progress() {
                   <div className="class-major-pdf-info">
                     <div className="class-major-pdf-tag">
                       <span className="live-dot"></span>
-                      <span>September Major Test 2026-27</span>
+                      <span>Session 2026-27 • Major Test Reports</span>
                     </div>
                     <h3 className="class-major-pdf-title">
-                      {currentClassObj.name} Official Report Cards (Print & View PDF)
+                      {currentClassObj.name} Official Major Test PDF Reports
                     </h3>
                     <p className="class-major-pdf-desc">
-                      Parents can view and download the complete colored report card with student photos, subject-wise marks, percentage, and class position.
+                      Download 8-per-page printable colored cards with student photos, subject marks, percentage, and ranks for October & September tests.
                     </p>
                   </div>
-                  <div className="class-major-pdf-actions">
-                    <a
-                      href={currentClassObj.majorTestPdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="class-major-pdf-btn primary"
-                    >
-                      <i className="fas fa-external-link-alt"></i>
-                      <span>Open PDF in New Tab</span>
-                    </a>
-                    <a
-                      href={currentClassObj.majorTestPdf}
-                      download={currentClassObj.majorTestPdf.split('/').pop()}
-                      className="class-major-pdf-btn secondary"
-                    >
-                      <i className="fas fa-download"></i>
-                      <span>Download PDF</span>
-                    </a>
+                  <div className="class-major-pdf-actions-dual">
+                    {currentClassObj.majorTestPdf && (
+                      <div className="pdf-action-card oct">
+                        <div className="pdf-card-label">
+                          <span className="term-badge oct">OCTOBER (LATEST)</span>
+                        </div>
+                        <div className="pdf-card-btns">
+                          <a
+                            href={currentClassObj.majorTestPdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="action-btn primary"
+                          >
+                            <i className="fas fa-external-link-alt"></i>
+                            <span>Open PDF</span>
+                          </a>
+                          <a
+                            href={currentClassObj.majorTestPdf}
+                            download={currentClassObj.majorTestPdf.split('/').pop()}
+                            className="action-btn secondary"
+                            title="Download October PDF"
+                          >
+                            <i className="fas fa-download"></i>
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                    {currentClassObj.septemberMajorTestPdf && (
+                      <div className="pdf-action-card sep">
+                        <div className="pdf-card-label">
+                          <span className="term-badge sep">SEPTEMBER</span>
+                        </div>
+                        <div className="pdf-card-btns">
+                          <a
+                            href={currentClassObj.septemberMajorTestPdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="action-btn outline"
+                          >
+                            <i className="fas fa-external-link-alt"></i>
+                            <span>Open PDF</span>
+                          </a>
+                          <a
+                            href={currentClassObj.septemberMajorTestPdf}
+                            download={currentClassObj.septemberMajorTestPdf.split('/').pop()}
+                            className="action-btn secondary"
+                            title="Download September PDF"
+                          >
+                            <i className="fas fa-download"></i>
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -941,8 +1173,19 @@ export default function Progress() {
 
                 {(() => {
                   const currentClassExam = classExamData[selectedStudent.classKey] || {};
-                  const reportData = computeStudentMarks(selectedStudent, currentClassExam, classStudentsList);
+                  const reportData = computeStudentMarks(selectedStudent, currentClassExam, classStudentsList, examConfig);
                   if (!reportData) return null;
+                  const hySample = reportData.subjectsData[0];
+                  const hasCoScholastic = reportData.subjectsData.some(s => s.isCoScholastic);
+                  const testColMaxLabel = hasCoScholastic ? '10 / 5' : '10';
+                  const testSumMaxLabel = hasCoScholastic ? '30 / 15' : '30';
+                  const hyWLabel = hasCoScholastic ? `${hySample?.hyWrittenMax} / 15` : `${hySample?.hyWrittenMax}`;
+                  const hyOLabel = hasCoScholastic ? `${hySample?.hyOralMax} / 20` : `${hySample?.hyOralMax}`;
+                  const hyTLabel = hasCoScholastic ? `${hySample?.hyTotalMax} / 35` : `${hySample?.hyTotalMax}`;
+                  const yrWLabel = hasCoScholastic ? `${hySample?.yrWrittenMax} / 20` : `${hySample?.yrWrittenMax}`;
+                  const yrOLabel = hasCoScholastic ? `${hySample?.yrOralMax} / 30` : `${hySample?.yrOralMax}`;
+                  const yrTLabel = hasCoScholastic ? `${hySample?.yrTotalMax} / 50` : `${hySample?.yrTotalMax}`;
+                  const grandMaxLabel = hasCoScholastic ? '200 / 100' : '200';
 
                   return (
                     <>
@@ -988,8 +1231,8 @@ export default function Progress() {
                             <span className="bio-colon">:</span>
                             <span className="bio-field-val bio-bold">
                               {reportData.hasExams && reportData.totalObtained !== null
-                                ? `${reportData.totalObtained} / 600`
-                                : <><span className="dotted-placeholder">...................................</span> / 600</>}
+                                ? `${reportData.totalObtained} / ${reportData.totalConductedMax}`
+                                : <><span className="dotted-placeholder">...................................</span> / {reportData.maxMarks}</>}
                             </span>
                           </div>
                         </div>
@@ -1028,7 +1271,7 @@ export default function Progress() {
                         </div>
                       </div>
 
-                      {/* 1. Periodic Tests Table (10 Marks each - Written only) */}
+                      {/* 1. Periodic Tests Table (10 Marks each for main, 5 for co-scholastic) */}
                       <div className="marksheet-section-title-bar">
                         Test MARKS
                       </div>
@@ -1037,66 +1280,54 @@ export default function Progress() {
                           <thead>
                             <tr className="main-header-row">
                               <th className="subject-col-header">SUBJECT</th>
-                              <th>FIRST TEST<br/><span className="sub-th-max">(Max Marks: 10)</span></th>
-                              <th>SECOND TEST<br/><span className="sub-th-max">(Max Marks: 10)</span></th>
-                              <th>THIRD TEST<br/><span className="sub-th-max">(Max Marks: 10)</span></th>
-                              <th>TOTAL TEST<br/><span className="sub-th-max">(Max Marks: 30)</span></th>
+                              <th>FIRST TEST<br/><span className="sub-th-max">(Max Marks: {testColMaxLabel})</span></th>
+                              <th>SECOND TEST<br/><span className="sub-th-max">(Max Marks: {testColMaxLabel})</span></th>
+                              <th>THIRD TEST<br/><span className="sub-th-max">(Max Marks: {testColMaxLabel})</span></th>
+                              <th>TOTAL TEST<br/><span className="sub-th-max">(Max Marks: {testSumMaxLabel})</span></th>
                             </tr>
                           </thead>
                           <tbody>
-                            {reportData.subjectsData.map((sub, idx) => {
-                              const iconEl = sub.name === 'Mathematics' ? (
-                                <span className="sub-icon-badge math-bg">+-<br/>*x</span>
-                              ) : sub.name === 'Hindi' ? (
-                                <span className="sub-icon-badge hindi-bg">अ</span>
-                              ) : sub.name === 'English' ? (
-                                <span className="sub-icon-badge eng-bg">Eng</span>
-                              ) : (
-                                <span className="sub-icon-badge evs-bg">🌿</span>
-                              );
-
-                              return (
-                                <tr key={idx}>
-                                  <td className="subject-name-cell">
-                                    {iconEl}
-                                    <span className="subject-title-text">{sub.name}</span>
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.test1 !== null ? (
-                                      <><strong className="mark-val">{sub.test1}</strong> <span className="sub-max-label">/ 10</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ 10</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.test2 !== null ? (
-                                      <><strong className="mark-val">{sub.test2}</strong> <span className="sub-max-label">/ 10</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ 10</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.test3 !== null ? (
-                                      <><strong className="mark-val">{sub.test3}</strong> <span className="sub-max-label">/ 10</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ 10</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell bold-cell sub-total-cell">
-                                    {sub.totalTest !== null ? (
-                                      <><strong className="mark-val">{sub.totalTest}</strong> <span className="sub-max-label">/ 30</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ 30</span></>
-                                    )}
-                                  </td>
-                                </tr>
-                              );
-                            })}
+                            {reportData.subjectsData.map((sub, idx) => (
+                              <tr key={idx}>
+                                <td className="subject-name-cell">
+                                  {renderSubjectIcon(sub.name)}
+                                  <span className="subject-title-text">{sub.name}</span>
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.test1 !== null ? (
+                                    <><strong className="mark-val">{sub.test1}</strong> <span className="sub-max-label">/ {sub.test1Max}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.test1Max}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.test2 !== null ? (
+                                    <><strong className="mark-val">{sub.test2}</strong> <span className="sub-max-label">/ {sub.test2Max}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.test2Max}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.test3 !== null ? (
+                                    <><strong className="mark-val">{sub.test3}</strong> <span className="sub-max-label">/ {sub.test3Max}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.test3Max}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell bold-cell sub-total-cell">
+                                  {sub.totalTest !== null ? (
+                                    <><strong className="mark-val">{sub.totalTest}</strong> <span className="sub-max-label">/ {sub.totalTestMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.totalTestMax}</span></>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
                           </tbody>
                         </table>
                       </div>
 
-                      {/* 2. Academic Examination Table (Half Yearly & Yearly) */}
+                      {/* 2. Academic Examination Table (Half Yearly, Yearly & Subject Grand Total) */}
                       <div className="marksheet-section-title-bar">
                         EXAMINATION MARKS
                       </div>
@@ -1107,87 +1338,83 @@ export default function Progress() {
                               <th rowSpan="2" className="subject-col-header">SUBJECT</th>
                               <th colSpan="3" className="exam-group-green">HALF YEARLY EXAM</th>
                               <th colSpan="3" className="exam-group-blue">YEARLY EXAM</th>
+                              <th rowSpan="2" className="subject-col-header">GRAND TOTAL<br/><span className="sub-th-max" style={{ color: '#e2e8f0' }}>(Max: {grandMaxLabel})</span></th>
                             </tr>
                             <tr className="sub-header-row">
-                              <th>WRITTEN<br/><span className="sub-th-max">(Max Marks)</span></th>
-                              <th>ORAL<br/><span className="sub-th-max">(Max Marks)</span></th>
-                              <th>TOTAL<br/><span className="sub-th-max">(Max Marks)</span></th>
-                              <th>WRITTEN<br/><span className="sub-th-max">(Max Marks)</span></th>
-                              <th>ORAL<br/><span className="sub-th-max">(Max Marks)</span></th>
-                              <th>TOTAL<br/><span className="sub-th-max">(Max Marks)</span></th>
+                              <th>WRITTEN<br/><span className="sub-th-max">(Max: {hyWLabel})</span></th>
+                              <th>ORAL<br/><span className="sub-th-max">(Max: {hyOLabel})</span></th>
+                              <th>TOTAL<br/><span className="sub-th-max">(Max: {hyTLabel})</span></th>
+                              <th>WRITTEN<br/><span className="sub-th-max">(Max: {yrWLabel})</span></th>
+                              <th>ORAL<br/><span className="sub-th-max">(Max: {yrOLabel})</span></th>
+                              <th>TOTAL<br/><span className="sub-th-max">(Max: {yrTLabel})</span></th>
                             </tr>
                           </thead>
                           <tbody>
-                            {reportData.subjectsData.map((sub, idx) => {
-                              const iconEl = sub.name === 'Mathematics' ? (
-                                <span className="sub-icon-badge math-bg">+-<br/>*x</span>
-                              ) : sub.name === 'Hindi' ? (
-                                <span className="sub-icon-badge hindi-bg">अ</span>
-                              ) : sub.name === 'English' ? (
-                                <span className="sub-icon-badge eng-bg">Eng</span>
-                              ) : (
-                                <span className="sub-icon-badge evs-bg">🌿</span>
-                              );
-
-                              return (
-                                <tr key={idx}>
-                                  <td className="subject-name-cell">
-                                    {iconEl}
-                                    <span className="subject-title-text">{sub.name}</span>
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.hyWritten !== null ? (
-                                      <><strong className="mark-val">{sub.hyWritten}</strong> <span className="sub-max-label">/ {sub.hyWrittenMax}</span></>
+                            {reportData.subjectsData.map((sub, idx) => (
+                              <tr key={idx}>
+                                <td className="subject-name-cell">
+                                  {renderSubjectIcon(sub.name)}
+                                  <span className="subject-title-text">{sub.name}</span>
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.hyWritten !== null ? (
+                                    <><strong className="mark-val">{sub.hyWritten}</strong> <span className="sub-max-label">/ {sub.hyWrittenMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyWrittenMax}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.hyOralMax !== null ? (
+                                    sub.hyOral !== null ? (
+                                      <><strong className="mark-val">{sub.hyOral}</strong> <span className="sub-max-label">/ {sub.hyOralMax}</span></>
                                     ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyWrittenMax}</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.hyOralMax !== null ? (
-                                      sub.hyOral !== null ? (
-                                        <><strong className="mark-val">{sub.hyOral}</strong> <span className="sub-max-label">/ {sub.hyOralMax}</span></>
-                                      ) : (
-                                        <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyOralMax}</span></>
-                                      )
+                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyOralMax}</span></>
+                                    )
+                                  ) : (
+                                    <span className="empty-cell-dash">—</span>
+                                  )}
+                                </td>
+                                <td className="marks-cell bold-cell sub-total-cell">
+                                  {sub.hyTotal !== null ? (
+                                    <><strong className="mark-val">{sub.hyTotal}</strong> <span className="sub-max-label">/ {sub.hyTotalMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyTotalMax}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.yrWritten !== null ? (
+                                    <><strong className="mark-val">{sub.yrWritten}</strong> <span className="sub-max-label">/ {sub.yrWrittenMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrWrittenMax}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell">
+                                  {sub.yrOralMax !== null ? (
+                                    sub.yrOral !== null ? (
+                                      <><strong className="mark-val">{sub.yrOral}</strong> <span className="sub-max-label">/ {sub.yrOralMax}</span></>
                                     ) : (
-                                      <span className="empty-cell-dash">/ 50</span>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell bold-cell sub-total-cell">
-                                    {sub.hyTotal !== null ? (
-                                      <><strong className="mark-val">{sub.hyTotal}</strong> <span className="sub-max-label">/ {sub.hyTotalMax}</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.hyTotalMax}</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.yrWritten !== null ? (
-                                      <><strong className="mark-val">{sub.yrWritten}</strong> <span className="sub-max-label">/ {sub.yrWrittenMax}</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrWrittenMax}</span></>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell">
-                                    {sub.yrOralMax !== null ? (
-                                      sub.yrOral !== null ? (
-                                        <><strong className="mark-val">{sub.yrOral}</strong> <span className="sub-max-label">/ {sub.yrOralMax}</span></>
-                                      ) : (
-                                        <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrOralMax}</span></>
-                                      )
-                                    ) : (
-                                      <span className="empty-cell-dash">/ 50</span>
-                                    )}
-                                  </td>
-                                  <td className="marks-cell bold-cell sub-total-cell">
-                                    {sub.yrTotal !== null ? (
-                                      <><strong className="mark-val">{sub.yrTotal}</strong> <span className="sub-max-label">/ {sub.yrTotalMax}</span></>
-                                    ) : (
-                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrTotalMax}</span></>
-                                    )}
-                                  </td>
-                                </tr>
-                              );
-                            })}
+                                      <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrOralMax}</span></>
+                                    )
+                                  ) : (
+                                    <span className="empty-cell-dash">—</span>
+                                  )}
+                                </td>
+                                <td className="marks-cell bold-cell sub-total-cell">
+                                  {sub.yrTotal !== null ? (
+                                    <><strong className="mark-val">{sub.yrTotal}</strong> <span className="sub-max-label">/ {sub.yrTotalMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.yrTotalMax}</span></>
+                                  )}
+                                </td>
+                                <td className="marks-cell bold-cell sub-total-cell">
+                                  {sub.subTotal !== null ? (
+                                    <><strong className="mark-val">{sub.subTotal}</strong> <span className="sub-max-label">/ {sub.totalMax}</span></>
+                                  ) : (
+                                    <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {sub.totalMax}</span></>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
                           </tbody>
                         </table>
                       </div>
@@ -1210,32 +1437,20 @@ export default function Progress() {
                             </tr>
                           </thead>
                           <tbody>
-                            {reportData.subjectsData.map((sub, idx) => {
-                              const iconEl = sub.name === 'Mathematics' ? (
-                                <span className="sub-icon-badge math-bg">+-<br/>*x</span>
-                              ) : sub.name === 'Hindi' ? (
-                                <span className="sub-icon-badge hindi-bg">अ</span>
-                              ) : sub.name === 'English' ? (
-                                <span className="sub-icon-badge eng-bg">Eng</span>
-                              ) : (
-                                <span className="sub-icon-badge evs-bg">🌿</span>
-                              );
-
-                              return (
-                                <tr key={idx}>
-                                  <td className="subject-name-cell">
-                                    {iconEl}
-                                    <span className="subject-title-text">{sub.name}</span>
-                                  </td>
-                                  <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                  <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                  <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                  <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                  <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                  <td className="grade-cell bold-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
-                                </tr>
-                              );
-                            })}
+                            {reportData.subjectsData.map((sub, idx) => (
+                              <tr key={idx}>
+                                <td className="subject-name-cell">
+                                  {renderSubjectIcon(sub.name)}
+                                  <span className="subject-title-text">{sub.name}</span>
+                                </td>
+                                <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                                <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                                <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                                <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                                <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                                <td className="grade-cell bold-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
+                              </tr>
+                            ))}
                           </tbody>
                         </table>
                       </div>
@@ -1398,18 +1613,30 @@ export default function Progress() {
                     type="button"
                   >
                     <i className="fas fa-file-pdf"></i>
-                    <span>Save as PDF (A4)</span>
+                    <span>Save Marksheet (A4)</span>
                   </button>
                   {currentClassObj?.majorTestPdf && (
                     <a
                       href={currentClassObj.majorTestPdf}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-print-preview major-test-quick-btn"
-                      title={`View ${currentClassObj.name} Major Test Official PDF`}
+                      className="btn-print-preview major-test-quick-btn oct"
+                      title={`View ${currentClassObj.name} October Major Test Official PDF`}
                     >
-                      <i className="fas fa-file-alt"></i>
-                      <span>View {currentClassObj.name} Major Test PDF</span>
+                      <i className="fas fa-file-pdf"></i>
+                      <span>Oct Test PDF</span>
+                    </a>
+                  )}
+                  {currentClassObj?.septemberMajorTestPdf && (
+                    <a
+                      href={currentClassObj.septemberMajorTestPdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-print-preview major-test-quick-btn sep"
+                      title={`View ${currentClassObj.name} September Major Test Official PDF`}
+                    >
+                      <i className="fas fa-history"></i>
+                      <span>Sep Test PDF</span>
                     </a>
                   )}
                 </div>

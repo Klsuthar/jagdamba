@@ -28,25 +28,43 @@ def resolve_photo(class_key, student_name):
 
     if '4' in str(class_key) or '5' in str(class_key):
         explicit_map = {
+            'dindyal': 'class-5-dindayal.jpg',
             'dindayal': 'class-5-dindayal.jpg',
             'dinesh simar': 'class-5-dinesh-simar.jpg',
             'kaushalya': 'class-5-kaushalya.jpg',
             'manisha': 'class-5-manisha.jpg',
             'naveen simar': 'class-5-naveen-simar.jpg',
             'laxmi': 'class-5-laxmi.jpg',
+            'sonakshi': 'class-5-sonakshi-kanwar.jpg',
             'sonakshi kanwar': 'class-5-sonakshi-kanwar.jpg',
             'durlabh': 'class-5-durlabh.jpg',
+            'ankit': 'class-4-ankit-jangir.jpg',
+            'ankit jangir': 'class-4-ankit-jangir.jpg',
+            'anuradha': 'class-4-anuradha.jpg',
+            'arav': 'class-4-arav-sinwal.jpg',
+            'arav sinwal': 'class-4-arav-sinwal.jpg',
+            'dhiraj': 'class-4-dhiraj.jpg',
+            'dinesh kheriya': 'class-4-dinesh.jpg',
             'dinesh': 'class-4-dinesh.jpg',
             'divya': 'class-4-divya.jpg',
             'gouri': 'class-4-gouri.jpg',
+            'hejal': 'class-4-hejal-pal.jpg',
             'hejal pal': 'class-4-hejal-pal.jpg',
             'kanak': 'class-4-kanak.jpg',
             'mansi': 'class-4-mansi.jpg',
+            'manvendra': 'class-4-manvendra-singh.jpg',
             'manvendra singh': 'class-4-manvendra-singh.jpg',
+            'naveen jat': 'class-4-naveen.jpg',
             'naveen': 'class-4-naveen.jpg',
-            'sarsvati kanwar': 'class-4-sarswati-kanwar.jpg',
+            'nishtha': 'class-4-nishtha.jpg',
+            'nishtha suthar': 'class-4-nishtha.jpg',
+            'ravi prakash': 'class-4-ravi-prakash.jpg',
+            'sarshwati': 'class-4-sarswati-kanwar.jpg',
+            'sarswati': 'class-4-sarswati-kanwar.jpg',
             'sarswati kanwar': 'class-4-sarswati-kanwar.jpg',
+            'sarsvati kanwar': 'class-4-sarswati-kanwar.jpg',
             'shivraj': 'class-4-shivraj.jpg',
+            'naresh': 'class-4-naresh-suthar.jpg',
             'naresh suthar': 'class-4-naresh-suthar.jpg',
             'praveena': 'class-4-praveena.jpg'
         }
@@ -281,7 +299,7 @@ def parse_all_classes(marks_file=r'C:\Users\klsut\Downloads\marks.json'):
         total_max = cfg['total_max']
 
         processed_students = []
-        for s in raw_list:
+        for orig_idx, s in enumerate(raw_list):
             roll = str(s['roll_no']).zfill(2) if str(s['roll_no']).isdigit() else str(s['roll_no'])
             name = str(s['name']).strip()
             marks = s.get('marks', {})
@@ -342,6 +360,7 @@ def parse_all_classes(marks_file=r'C:\Users\klsut\Downloads\marks.json'):
             photo_path = resolve_photo(student_class, name)
 
             processed_students.append({
+                '_orig_idx': orig_idx,
                 'roll_no': roll,
                 'name': name,
                 'class': student_class,
@@ -373,8 +392,11 @@ def parse_all_classes(marks_file=r'C:\Users\klsut\Downloads\marks.json'):
                 st['position'] = None
                 st['rank_num'] = None
 
-        # Sort back by roll number
-        processed_students.sort(key=lambda x: int(x['roll_no']) if str(x['roll_no']).isdigit() else 999)
+        # Sort back by roll number (or preserve original sequence for combined 4/5)
+        if cfg.get('is_combined_4_5'):
+            processed_students.sort(key=lambda x: x['_orig_idx'])
+        else:
+            processed_students.sort(key=lambda x: int(x['roll_no']) if str(x['roll_no']).isdigit() else 999)
         all_parsed_classes.append({
             'name': cname,
             'slug': cfg.get('slug', cname.lower().replace(' ', '_')),
@@ -776,7 +798,14 @@ if __name__ == '__main__':
         slug = c_info.get('slug', c_info['name'].lower().replace(' ', '_').replace('/', '_'))
         pdf_path = os.path.join(out_dir, f"{slug}_Report_Cards_8perPage.pdf")
         
-        render_pdf_8_per_page(c_info['students'], pdf_path, logo, sign)
+        try:
+            render_pdf_8_per_page(c_info['students'], pdf_path, logo, sign)
+        except (PermissionError, OSError) as e:
+            print(f"Warning: {pdf_path} is locked ({e}). Saving to updated path...")
+            alt_path = pdf_path.replace('.pdf', '_Updated.pdf')
+            render_pdf_8_per_page(c_info['students'], alt_path, logo, sign)
+            pdf_path = alt_path
+
         all_students_combined.extend(c_info['students'])
         
         # Render Page 1 PNG preview
@@ -784,19 +813,20 @@ if __name__ == '__main__':
         pix = doc[0].get_pixmap(dpi=150)
         preview_img = os.path.join(out_dir, f"{slug}_Report_8perPage_Page_1.png")
         pix.save(preview_img)
+        doc.close()
         print(f"Saved preview: {preview_img}")
         
     # Generate Combined All Classes Master PDF
     master_pdf = os.path.join(out_dir, "All_Classes_Report_Cards_8perPage.pdf")
     try:
         render_pdf_8_per_page(all_students_combined, master_pdf, logo, sign)
-    except PermissionError:
+    except (PermissionError, OSError):
         print(f"Notice: {master_pdf} is currently open in a PDF viewer. Waiting 1 second and retrying...")
         import time
         time.sleep(1)
         try:
             render_pdf_8_per_page(all_students_combined, master_pdf, logo, sign)
-        except PermissionError:
+        except (PermissionError, OSError):
             alt_master_pdf = os.path.join(out_dir, "All_Classes_Report_Cards_8perPage_Updated.pdf")
             render_pdf_8_per_page(all_students_combined, alt_master_pdf, logo, sign)
             print(f"Saved master PDF as {alt_master_pdf} because the original file was locked by an active viewer.")

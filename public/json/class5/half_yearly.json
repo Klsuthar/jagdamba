@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "roll_no": 1,
+    "student_name": "LAXMI",
+    "hindi_written": 33,
+    "hindi_oral": 20,
+    "english_written": 31,
+    "english_oral": 20,
+    "mathematics_written": 42,
+    "mathematics_oral": 20,
+    "maths_written": 42,
+    "maths_oral": 20,
+    "evs_written": 31,
+    "evs_oral": 20
+  },
+  {
+    "roll_no": 2,
+    "student_name": "SONAKSHI KANWAR",
+    "hindi_written": 17,
+    "hindi_oral": null,
+    "english_written": 19,
+    "english_oral": 19,
+    "mathematics_written": 38,
+    "mathematics_oral": null,
+    "maths_written": 38,
+    "maths_oral": null,
+    "evs_written": 17,
+    "evs_oral": 18
+  },
+  {
+    "roll_no": 3,
+    "student_name": "DURLABH",
+    "hindi_written": 48,
+    "hindi_oral": 20,
+    "english_written": 44,
+    "english_oral": 20,
+    "mathematics_written": 48,
+    "mathematics_oral": 20,
+    "maths_written": 48,
+    "maths_oral": 20,
+    "evs_written": 47,
+    "evs_oral": 20
+  },
+  {
+    "roll_no": 4,
+    "student_name": "DHARMENDRA",
+    "hindi_written": 33,
+    "hindi_oral": 20,
+    "english_written": 31,
+    "english_oral": 19,
+    "mathematics_written": 40,
+    "mathematics_oral": 20,
+    "maths_written": 40,
+    "maths_oral": 20,
+    "evs_written": 38,
+    "evs_oral": 20
+  }
+]

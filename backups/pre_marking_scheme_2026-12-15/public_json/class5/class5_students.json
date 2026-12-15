@@ -1,0 +1,34 @@
+[
+  {
+    "roll_no": 1,
+    "student_name": "LAXMI",
+    "image": "class_5/class-5-laxmi.jpg",
+    "father_name": "RAKESH SUTHAR",
+    "mother_name": "CHUKI DEVI",
+    "dob": "07/02/2015"
+  },
+  {
+    "roll_no": 2,
+    "student_name": "SONAKSHI KANWAR",
+    "image": "class_5/class-5-sonakshi-kanwar.jpg",
+    "father_name": "JITENDRA SINGH",
+    "mother_name": "RITU NIRWAN",
+    "dob": "06/06/2016"
+  },
+  {
+    "roll_no": 3,
+    "student_name": "DURLABH",
+    "image": "class_5/class-5-durlabh.jpg",
+    "father_name": "KAILASH SUTHAR",
+    "mother_name": "LALITA SUTHAR",
+    "dob": "05/04/2016"
+  },
+  {
+    "roll_no": 4,
+    "student_name": "DHARMENDRA",
+    "image": "class_5/dharmendar.jpg",
+    "father_name": "",
+    "mother_name": "",
+    "dob": ""
+  }
+]

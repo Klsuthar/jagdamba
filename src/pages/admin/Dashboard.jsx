@@ -219,6 +219,69 @@ export default function Dashboard() {
           </div>
         </div>
 
+        {/* October Major Test Quick Admin Downloads Banner */}
+        <div style={{
+          background: 'linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%)',
+          borderRadius: '16px',
+          padding: '18px 24px',
+          border: '1.5px solid #e9d5ff',
+          marginBottom: '20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '15px',
+          boxShadow: '0 4px 15px rgba(0,0,0,0.03)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+            <div style={{
+              width: '46px',
+              height: '46px',
+              borderRadius: '12px',
+              background: '#fae8ff',
+              color: '#a855f7',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '1.4rem'
+            }}>
+              <i className="fas fa-file-pdf"></i>
+            </div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#581c87', fontWeight: 800 }}>Major Test Report Cards (Oct & Sep 2026)</h3>
+                <span style={{ background: '#ef4444', color: 'white', fontSize: '0.7rem', fontWeight: 800, padding: '2px 7px', borderRadius: '4px' }}>NEW</span>
+              </div>
+              <p style={{ margin: '3px 0 0 0', fontSize: '0.84rem', color: '#6b21a8' }}>
+                Class-wise October (Latest) aur September ke report card PDFs download karein.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => navigate('/progress')}
+              style={{
+                padding: '10px 20px',
+                borderRadius: '10px',
+                border: 'none',
+                background: '#7e22ce',
+                color: 'white',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 4px 12px rgba(126, 34, 206, 0.25)'
+              }}
+            >
+              <i className="fas fa-file-pdf"></i>
+              Open Student Portal & Download Class PDFs
+            </button>
+          </div>
+        </div>
+
         {/* Stats Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '15px', marginBottom: '20px' }}>
           <div style={{ background: 'white', padding: '20px', borderRadius: '14px', border: '1px solid rgba(148, 163, 184, 0.15)', display: 'flex', alignItems: 'center', gap: '15px' }}>

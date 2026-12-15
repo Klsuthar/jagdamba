@@ -25,5 +25,14 @@
     "mathematics": 10,
     "maths": 10,
     "evs": 7
+  },
+  {
+    "roll_no": 4,
+    "student_name": "DHARMENDRA",
+    "hindi": null,
+    "english": null,
+    "mathematics": null,
+    "maths": null,
+    "evs": null
   }
 ]

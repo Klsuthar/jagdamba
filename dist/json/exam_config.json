@@ -1,7 +1,35 @@
 {
   "session": "2026-27",
+  "marking_scheme": {
+    "class_1_2_main": {
+      "test1": 10,
+      "test2": 10,
+      "half_yearly": { "written": 35, "oral": 35, "total": 70 },
+      "test3": 10,
+      "yearly": { "written": 50, "oral": 50, "total": 100 },
+      "grand_total": 200
+    },
+    "class_3_4_5_main": {
+      "test1": 10,
+      "test2": 10,
+      "half_yearly": { "written": 50, "oral": 20, "total": 70 },
+      "test3": 10,
+      "yearly": { "written": 80, "oral": 20, "total": 100 },
+      "grand_total": 200
+    },
+    "other_co_scholastic": {
+      "test1": 5,
+      "test2": 5,
+      "half_yearly": { "written": 15, "oral": 20, "total": 35 },
+      "test3": 5,
+      "yearly": { "written": 20, "oral": 30, "total": 50 },
+      "grand_total": 100
+    }
+  },
   "classes": {
     "class1": {
+      "main_subjects": ["hindi", "english", "mathematics"],
+      "co_scholastic_subjects": [],
       "tests": [
         {
           "id": "test1",
@@ -10,8 +38,7 @@
           "max_marks": {
             "hindi": 10,
             "english": 10,
-            "mathematics": 10,
-            "evs": 10
+            "mathematics": 10
           }
         },
         {
@@ -21,8 +48,7 @@
           "max_marks": {
             "hindi": 10,
             "english": 10,
-            "mathematics": 10,
-            "evs": 10
+            "mathematics": 10
           }
         },
         {
@@ -32,8 +58,7 @@
           "max_marks": {
             "hindi": 10,
             "english": 10,
-            "mathematics": 10,
-            "evs": 10
+            "mathematics": 10
           }
         }
       ],
@@ -43,22 +68,9 @@
           "name": "Half Yearly Exam",
           "file": "json/class1/half_yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 50,
-              "oral": 20
-            },
-            "english": {
-              "written": 25,
-              "oral": 10
-            },
-            "mathematics": {
-              "written": 50,
-              "oral": 20
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 35, "oral": 35 },
+            "english": { "written": 35, "oral": 35 },
+            "mathematics": { "written": 35, "oral": 35 }
           }
         },
         {
@@ -66,27 +78,16 @@
           "name": "Yearly Exam",
           "file": "json/class1/yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 60,
-              "oral": 40
-            },
-            "english": {
-              "written": 30,
-              "oral": 20
-            },
-            "mathematics": {
-              "written": 60,
-              "oral": 40
-            },
-            "evs": {
-              "written": 60,
-              "oral": 40
-            }
+            "hindi": { "written": 50, "oral": 50 },
+            "english": { "written": 50, "oral": 50 },
+            "mathematics": { "written": 50, "oral": 50 }
           }
         }
       ]
     },
     "class2": {
+      "main_subjects": ["hindi", "english", "mathematics", "evs"],
+      "co_scholastic_subjects": [],
       "tests": [
         {
           "id": "test1",
@@ -128,22 +129,10 @@
           "name": "Half Yearly Exam",
           "file": "json/class2/half_yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 50,
-              "oral": 20
-            },
-            "english": {
-              "written": 25,
-              "oral": 10
-            },
-            "mathematics": {
-              "written": 50,
-              "oral": 20
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 35, "oral": 35 },
+            "english": { "written": 35, "oral": 35 },
+            "mathematics": { "written": 35, "oral": 35 },
+            "evs": { "written": 35, "oral": 35 }
           }
         },
         {
@@ -151,27 +140,17 @@
           "name": "Yearly Exam",
           "file": "json/class2/yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 60,
-              "oral": 40
-            },
-            "english": {
-              "written": 30,
-              "oral": 20
-            },
-            "mathematics": {
-              "written": 60,
-              "oral": 40
-            },
-            "evs": {
-              "written": 60,
-              "oral": 40
-            }
+            "hindi": { "written": 50, "oral": 50 },
+            "english": { "written": 50, "oral": 50 },
+            "mathematics": { "written": 50, "oral": 50 },
+            "evs": { "written": 50, "oral": 50 }
           }
         }
       ]
     },
     "class3": {
+      "main_subjects": ["hindi", "english", "mathematics", "evs"],
+      "co_scholastic_subjects": [],
       "tests": [
         {
           "id": "test1",
@@ -213,22 +192,10 @@
           "name": "Half Yearly Exam",
           "file": "json/class3/half_yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 50,
-              "oral": 20
-            },
-            "english": {
-              "written": 25,
-              "oral": 10
-            },
-            "mathematics": {
-              "written": 50,
-              "oral": 20
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 50, "oral": 20 },
+            "english": { "written": 50, "oral": 20 },
+            "mathematics": { "written": 50, "oral": 20 },
+            "evs": { "written": 50, "oral": 20 }
           }
         },
         {
@@ -236,27 +203,17 @@
           "name": "Yearly Exam",
           "file": "json/class3/yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 60,
-              "oral": 40
-            },
-            "english": {
-              "written": 30,
-              "oral": 20
-            },
-            "mathematics": {
-              "written": 60,
-              "oral": 40
-            },
-            "evs": {
-              "written": 60,
-              "oral": 40
-            }
+            "hindi": { "written": 80, "oral": 20 },
+            "english": { "written": 80, "oral": 20 },
+            "mathematics": { "written": 80, "oral": 20 },
+            "evs": { "written": 80, "oral": 20 }
           }
         }
       ]
     },
     "class4": {
+      "main_subjects": ["hindi", "english", "mathematics", "evs"],
+      "co_scholastic_subjects": [],
       "tests": [
         {
           "id": "test1",
@@ -298,22 +255,10 @@
           "name": "Half Yearly Exam",
           "file": "json/class4/half_yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 50,
-              "oral": 20
-            },
-            "english": {
-              "written": 25,
-              "oral": 10
-            },
-            "mathematics": {
-              "written": 50,
-              "oral": 20
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 50, "oral": 20 },
+            "english": { "written": 50, "oral": 20 },
+            "mathematics": { "written": 50, "oral": 20 },
+            "evs": { "written": 50, "oral": 20 }
           }
         },
         {
@@ -321,27 +266,17 @@
           "name": "Yearly Exam",
           "file": "json/class4/yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 60,
-              "oral": 40
-            },
-            "english": {
-              "written": 30,
-              "oral": 20
-            },
-            "mathematics": {
-              "written": 60,
-              "oral": 40
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 80, "oral": 20 },
+            "english": { "written": 80, "oral": 20 },
+            "mathematics": { "written": 80, "oral": 20 },
+            "evs": { "written": 80, "oral": 20 }
           }
         }
       ]
     },
     "class5": {
+      "main_subjects": ["hindi", "english", "mathematics", "evs"],
+      "co_scholastic_subjects": [],
       "tests": [
         {
           "id": "test1",
@@ -383,22 +318,10 @@
           "name": "Half Yearly Exam",
           "file": "json/class5/half_yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 50,
-              "oral": 20
-            },
-            "english": {
-              "written": 25,
-              "oral": 10
-            },
-            "mathematics": {
-              "written": 50,
-              "oral": 20
-            },
-            "evs": {
-              "written": 50,
-              "oral": 20
-            }
+            "hindi": { "written": 50, "oral": 20 },
+            "english": { "written": 50, "oral": 20 },
+            "mathematics": { "written": 50, "oral": 20 },
+            "evs": { "written": 50, "oral": 20 }
           }
         },
         {
@@ -406,22 +329,10 @@
           "name": "Yearly Exam",
           "file": "json/class5/yearly.json",
           "subjects": {
-            "hindi": {
-              "written": 60,
-              "oral": 40
-            },
-            "english": {
-              "written": 30,
-              "oral": 20
-            },
-            "mathematics": {
-              "written": 60,
-              "oral": 40
-            },
-            "evs": {
-              "written": 60,
-              "oral": 40
-            }
+            "hindi": { "written": 80, "oral": 20 },
+            "english": { "written": 80, "oral": 20 },
+            "mathematics": { "written": 80, "oral": 20 },
+            "evs": { "written": 80, "oral": 20 }
           }
         }
       ]

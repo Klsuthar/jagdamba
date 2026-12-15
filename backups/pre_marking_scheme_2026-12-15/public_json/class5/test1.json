@@ -1,0 +1,38 @@
+[
+  {
+    "roll_no": 1,
+    "student_name": "LAXMI",
+    "hindi": 7,
+    "english": 9,
+    "mathematics": 10,
+    "maths": 10,
+    "evs": 6
+  },
+  {
+    "roll_no": 2,
+    "student_name": "SONAKSHI KANWAR",
+    "hindi": 9,
+    "english": 2,
+    "mathematics": 10,
+    "maths": 10,
+    "evs": 3
+  },
+  {
+    "roll_no": 3,
+    "student_name": "DURLABH",
+    "hindi": 10,
+    "english": 9,
+    "mathematics": 10,
+    "maths": 10,
+    "evs": 7
+  },
+  {
+    "roll_no": 4,
+    "student_name": "DHARMENDRA",
+    "hindi": null,
+    "english": null,
+    "mathematics": null,
+    "maths": null,
+    "evs": null
+  }
+]

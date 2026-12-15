@@ -25,19 +25,19 @@
   },
   {
     "roll_no": 4,
-    "student_name": "BHAVESH",
+    "student_name": "ARCHANA SUTHAR",
     "image": "class_3/class-3-archana.jpg",
-    "father_name": "GHANSHYAM",
-    "mother_name": "SANTOSH",
-    "dob": "20/07/2018"
+    "father_name": "ARJUN RAM",
+    "mother_name": "VIMLA DEVI",
+    "dob": "01/03/2018"
   },
   {
     "roll_no": 5,
-    "student_name": "DEEPESH SUTHAR",
+    "student_name": "BHARTI NEHARA",
     "image": "class_3/class-3-bharati.jpg",
-    "father_name": "MANOJ KUMAR SUTHAR",
-    "mother_name": "SUNITA DEVI",
-    "dob": "15/02/2018"
+    "father_name": "RAKESH",
+    "mother_name": "MAMTA",
+    "dob": "15/01/2018"
   },
   {
     "roll_no": 6,

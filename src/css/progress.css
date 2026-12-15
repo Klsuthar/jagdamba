@@ -2305,3 +2305,376 @@
   transform: translateY(-2px);
 }
 
+/* ==========================================================================
+   MAJOR TEST (OCTOBER & SEPTEMBER) DUAL PDF BUTTONS & CARDS
+   ========================================================================== */
+
+/* Step 1 Overview & UKG Banner */
+.portal-test-overview-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+  border-radius: 18px;
+  padding: 1.35rem 1.65rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 10px 25px rgba(49, 46, 129, 0.2);
+  border: 1px solid rgba(199, 210, 254, 0.25);
+  flex-wrap: wrap;
+}
+
+.test-overview-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.test-overview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.test-overview-badge .live-pulse {
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.4);
+  animation: pulse-dot 1.8s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.test-overview-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem 0;
+  color: #ffffff;
+}
+
+.test-overview-desc {
+  font-size: 0.88rem;
+  color: #e0e7ff;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.test-overview-ukg-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ukg-label {
+  font-size: 0.82rem;
+  color: #c7d2fe;
+  font-weight: 700;
+}
+
+.ukg-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ukg-quick-btn.cards {
+  background: #ffffff;
+  color: #1e1b4b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ukg-quick-btn.cards:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  color: #1e1b4b;
+}
+
+.ukg-quick-btn.list {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+.ukg-quick-btn.list:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+/* Class Card 2-Column PDF Grid (Step 1) */
+.class-card-pdf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.class-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.52rem 0.55rem;
+  border-radius: 10px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.class-pdf-btn.oct {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1.5px solid #fecaca;
+}
+
+.class-pdf-btn.oct:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+.class-pdf-btn.sep {
+  background: #f8fafc;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+}
+
+.class-pdf-btn.sep:hover {
+  background: #334155;
+  color: #ffffff;
+  border-color: #334155;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(51, 65, 85, 0.25);
+}
+
+.pdf-tag-new {
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.class-pdf-btn.oct:hover .pdf-tag-new {
+  background: #ffffff;
+  color: #dc2626;
+}
+
+/* Step 2 Top Bar Buttons */
+.portal-top-pdf-btn.oct {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1.5px solid #fca5a5;
+}
+
+.portal-top-pdf-btn.oct:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.portal-top-pdf-btn.sep {
+  background: #f8fafc;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+}
+
+.portal-top-pdf-btn.sep:hover {
+  background: #475569;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+/* Step 2 Major Test Banner Dual Cards */
+.class-major-pdf-actions-dual {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.pdf-action-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 175px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.pdf-action-card.oct {
+  border: 1.5px solid #fca5a5;
+  background: #fffafa;
+}
+
+.pdf-action-card.sep {
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.pdf-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #1e293b;
+}
+
+.term-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.term-badge.oct {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.term-badge.sep {
+  background: #64748b;
+  color: #ffffff;
+}
+
+.pdf-card-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pdf-card-btns .action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.pdf-card-btns .action-btn.primary {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+}
+
+.pdf-card-btns .action-btn.primary:hover {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.pdf-card-btns .action-btn.outline {
+  background: #475569;
+  color: #ffffff;
+  border: 1px solid #475569;
+}
+
+.pdf-card-btns .action-btn.outline:hover {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+.pdf-card-btns .action-btn.secondary {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.65rem;
+}
+
+.pdf-card-btns .action-btn.secondary:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Step 3 Marksheet Screen Action Buttons */
+.major-test-quick-btn.oct {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 1.5px solid #fecaca !important;
+}
+
+.major-test-quick-btn.oct:hover {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+.major-test-quick-btn.sep {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+.major-test-quick-btn.sep:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+@media (max-width: 768px) {
+  .portal-test-overview-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.2rem;
+  }
+  .test-overview-ukg-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ukg-quick-btn {
+    justify-content: center;
+  }
+  .class-major-pdf-actions-dual {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pdf-action-card {
+    min-width: 100%;
+  }
+}
+
+
+

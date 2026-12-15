@@ -57,11 +57,11 @@
   },
   {
     "roll_no": 8,
-    "student_name": "NARESH SUTHAR",
+    "student_name": "NARESH",
     "image": "class_1/class-1-naresh.jpg",
-    "father_name": "GIRDHARI LAL SUTHAR",
-    "mother_name": "KAMLA",
-    "dob": "07/07/2017"
+    "father_name": "",
+    "mother_name": "",
+    "dob": ""
   },
   {
     "roll_no": 9,
