@@ -423,6 +423,7 @@ export default function Progress() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('roll-asc');
   const [showDownloadNotice, setShowDownloadNotice] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   // Derive Current Selected Class & Student from URL
   const selectedClassKey = classParam || null;
@@ -647,6 +648,58 @@ export default function Progress() {
       }, 1500);
     } else {
       window.print();
+    }
+  };
+
+  // Direct 1-Page A4 Portrait PDF Download Action
+  const handleDownloadPdf = async () => {
+    const element = document.getElementById('printableMarksheet');
+    if (!element || !selectedStudent) {
+      handlePrint();
+      return;
+    }
+
+    setExportingPdf(true);
+    element.classList.add('pdf-export-a4');
+
+    try {
+      const mod = await import('html2pdf.js');
+      const html2pdf = mod.default || mod;
+      const classNum = selectedStudent.classNumber || (selectedClassKey ? selectedClassKey.replace(/\D/g, '') : '1');
+      const safeStudentName = (selectedStudent.name || 'student')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '_')
+        .replace(/[^a-z0-9_-]/g, '');
+
+      const opt = {
+        margin: [2, 2, 2, 2],
+        filename: `class_${classNum}-${safeStudentName}_marksheet_A4.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 3,
+          useCORS: true,
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 900
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait'
+        },
+        pagebreak: { mode: ['avoid-all', 'css'] }
+      };
+
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await html2pdf().set(opt).from(element).save();
+    } catch (err) {
+      console.error('Direct A4 PDF export failed, falling back to print dialog:', err);
+      handlePrint();
+    } finally {
+      element.classList.remove('pdf-export-a4');
+      setExportingPdf(false);
     }
   };
 
@@ -1108,6 +1161,56 @@ export default function Progress() {
                 </div>
               </div>
 
+              {/* Screen-Only Quick Summary Strip (Hidden on A4 Print & PDF Export) */}
+              {(() => {
+                const currentClassExam = classExamData[selectedStudent.classKey] || {};
+                const summaryData = computeStudentMarks(selectedStudent, currentClassExam, classStudentsList, examConfig);
+                if (!summaryData) return null;
+                return (
+                  <div className="marksheet-summary-strip no-print">
+                    <div className="summary-strip-card strip-indigo">
+                      <div className="summary-strip-icon"><i className="fas fa-clipboard-check"></i></div>
+                      <div className="summary-strip-copy">
+                        <span className="summary-strip-label">Tests Total</span>
+                        <strong className="summary-strip-val">
+                          {summaryData.totalTestsSum !== null ? `${summaryData.totalTestsSum} / ${summaryData.totalTestsMax}` : `— / ${summaryData.totalTestsMax}`}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="summary-strip-card strip-green">
+                      <div className="summary-strip-icon"><i className="fas fa-book-open"></i></div>
+                      <div className="summary-strip-copy">
+                        <span className="summary-strip-label">Half-Yearly</span>
+                        <strong className="summary-strip-val">
+                          {summaryData.totalHySum !== null ? `${summaryData.totalHySum} / ${summaryData.totalHyMax}` : `— / ${summaryData.totalHyMax}`}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="summary-strip-card strip-blue">
+                      <div className="summary-strip-icon"><i className="fas fa-chart-line"></i></div>
+                      <div className="summary-strip-copy">
+                        <span className="summary-strip-label">Overall % & Grade</span>
+                        <strong className="summary-strip-val">
+                          {summaryData.percentage !== null ? `${summaryData.percentage}% (${summaryData.grade})` : 'Pending'}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <div className="summary-strip-card strip-amber">
+                      <div className="summary-strip-icon"><i className="fas fa-trophy"></i></div>
+                      <div className="summary-strip-copy">
+                        <span className="summary-strip-label">Class Rank</span>
+                        <strong className="summary-strip-val">
+                          {summaryData.displayRank !== '—' ? summaryData.displayRank : '—'}
+                        </strong>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Official Marksheet Document (Matches Full Enhanced Reference Design) */}
               <div className="student-marksheet-section" id="printableMarksheet">
                 
@@ -1194,7 +1297,9 @@ export default function Progress() {
                         <div className="bio-col-half">
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-blue"><i className="fas fa-user"></i></span>
+                              <span className="bio-icon bio-icon-blue">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                              </span>
                               ROLL NUMBER
                             </span>
                             <span className="bio-colon">:</span>
@@ -1203,7 +1308,9 @@ export default function Progress() {
 
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-blue"><i className="fas fa-female"></i></span>
+                              <span className="bio-icon bio-icon-blue">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-3 9.5h6l2.5 6.5H15v4H9v-4H6.5L9 11.5z"/></svg>
+                              </span>
                               MOTHER NAME
                             </span>
                             <span className="bio-colon">:</span>
@@ -1214,18 +1321,22 @@ export default function Progress() {
 
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-green"><i className="fas fa-calendar-alt"></i></span>
+                              <span className="bio-icon bio-icon-green">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z"/></svg>
+                              </span>
                               ATTENDANCE
                             </span>
                             <span className="bio-colon">:</span>
                             <span className="bio-field-val bio-bold">
-                              {reportData.attendance !== '—' ? reportData.attendance : <><span className="dotted-placeholder">.....................................................</span> —</>}
+                              {reportData.attendance && reportData.attendance !== '—' ? reportData.attendance : '—'}
                             </span>
                           </div>
 
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-blue"><i className="fas fa-award"></i></span>
+                              <span className="bio-icon bio-icon-blue">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 2zm-4 15.5V22l4-2 4 2v-4.5l-4 2-4-2z"/></svg>
+                              </span>
                               MARKS OBTAINED
                             </span>
                             <span className="bio-colon">:</span>
@@ -1240,7 +1351,9 @@ export default function Progress() {
                         <div className="bio-col-half bio-right-col">
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-blue"><i className="fas fa-user-tie"></i></span>
+                              <span className="bio-icon bio-icon-blue">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                              </span>
                               FATHER NAME
                             </span>
                             <span className="bio-colon">:</span>
@@ -1251,7 +1364,9 @@ export default function Progress() {
 
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-green"><i className="fas fa-percentage"></i></span>
+                              <span className="bio-icon bio-icon-green">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm9 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zM5.3 19.7L18.7 4.3l1.4 1.4L6.7 21.1l-1.4-1.4z"/></svg>
+                              </span>
                               PERCENTAGE
                             </span>
                             <span className="bio-colon">:</span>
@@ -1262,7 +1377,9 @@ export default function Progress() {
 
                           <div className="bio-field-item">
                             <span className="bio-field-label">
-                              <span className="bio-icon bio-icon-blue"><i className="fas fa-chart-bar"></i></span>
+                              <span className="bio-icon bio-icon-blue">
+                                <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 19h4v-7H4v7zm6 0h4V5h-4v14zm6 0h4v-10h-4v10z"/></svg>
+                              </span>
                               RANK
                             </span>
                             <span className="bio-colon">:</span>
@@ -1273,7 +1390,8 @@ export default function Progress() {
 
                       {/* 1. Periodic Tests Table (10 Marks each for main, 5 for co-scholastic) */}
                       <div className="marksheet-section-title-bar">
-                        Test MARKS
+                        <span>TEST MARKS</span>
+                        <span className="mobile-scroll-hint no-print">← Swipe →</span>
                       </div>
                       <div className="marksheet-data-table-wrap">
                         <table className="marksheet-table tests-table">
@@ -1290,8 +1408,10 @@ export default function Progress() {
                             {reportData.subjectsData.map((sub, idx) => (
                               <tr key={idx}>
                                 <td className="subject-name-cell">
-                                  {renderSubjectIcon(sub.name)}
-                                  <span className="subject-title-text">{sub.name}</span>
+                                  <div className="subject-cell-inner">
+                                    {renderSubjectIcon(sub.name)}
+                                    <span className="subject-title-text">{sub.name}</span>
+                                  </div>
                                 </td>
                                 <td className="marks-cell">
                                   {sub.test1 !== null ? (
@@ -1329,7 +1449,8 @@ export default function Progress() {
 
                       {/* 2. Academic Examination Table (Half Yearly, Yearly & Subject Grand Total) */}
                       <div className="marksheet-section-title-bar">
-                        EXAMINATION MARKS
+                        <span>EXAMINATION MARKS</span>
+                        <span className="mobile-scroll-hint no-print">← Swipe →</span>
                       </div>
                       <div className="marksheet-data-table-wrap">
                         <table className="marksheet-table academic-exam-table">
@@ -1338,7 +1459,7 @@ export default function Progress() {
                               <th rowSpan="2" className="subject-col-header">SUBJECT</th>
                               <th colSpan="3" className="exam-group-green">HALF YEARLY EXAM</th>
                               <th colSpan="3" className="exam-group-blue">YEARLY EXAM</th>
-                              <th rowSpan="2" className="subject-col-header">GRAND TOTAL<br/><span className="sub-th-max" style={{ color: '#e2e8f0' }}>(Max: {grandMaxLabel})</span></th>
+                              <th rowSpan="2" className="subject-col-header grand-total-th">GRAND TOTAL<br/><span className="sub-th-max" style={{ color: '#e2e8f0' }}>(Max: {grandMaxLabel})</span></th>
                             </tr>
                             <tr className="sub-header-row">
                               <th>WRITTEN<br/><span className="sub-th-max">(Max: {hyWLabel})</span></th>
@@ -1350,11 +1471,30 @@ export default function Progress() {
                             </tr>
                           </thead>
                           <tbody>
-                            {reportData.subjectsData.map((sub, idx) => (
+                            {reportData.subjectsData.map((sub, idx) => {
+                              const subDoneMax = (sub.test1 !== null ? sub.test1Max : 0)
+                                + (sub.test2 !== null ? sub.test2Max : 0)
+                                + (sub.test3 !== null ? sub.test3Max : 0)
+                                + (sub.hyTotal !== null ? sub.hyTotalMax : 0)
+                                + (sub.yrTotal !== null ? sub.yrTotalMax : 0);
+                              const subDoneVal = (sub.test1 || 0) + (sub.test2 || 0) + (sub.test3 || 0) + (sub.hyTotal || 0) + (sub.yrTotal || 0);
+                              const subPct = subDoneMax > 0 ? Math.min(100, Math.round((subDoneVal / subDoneMax) * 100)) : 0;
+                              const barTone = subPct >= 75 ? 'bar-green' : subPct >= 50 ? 'bar-blue' : 'bar-amber';
+
+                              return (
                               <tr key={idx}>
                                 <td className="subject-name-cell">
-                                  {renderSubjectIcon(sub.name)}
-                                  <span className="subject-title-text">{sub.name}</span>
+                                  <div className="subject-cell-inner">
+                                    {renderSubjectIcon(sub.name)}
+                                    <div className="subject-name-stack">
+                                      <span className="subject-title-text">{sub.name}</span>
+                                      {subDoneMax > 0 && (
+                                        <div className="subject-progress-bar-wrap no-print" title={`${subPct}% in ${sub.name}`}>
+                                          <div className={`subject-progress-bar-fill ${barTone}`} style={{ width: `${subPct}%` }}></div>
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
                                 </td>
                                 <td className="marks-cell">
                                   {sub.hyWritten !== null ? (
@@ -1414,8 +1554,37 @@ export default function Progress() {
                                   )}
                                 </td>
                               </tr>
-                            ))}
+                            );
+                            })}
                           </tbody>
+                          <tfoot>
+                            <tr className="exam-summary-footer-row">
+                              <td className="subject-name-cell"><div className="subject-cell-inner"><strong>TOTAL</strong></div></td>
+                              <td colSpan="2" className="marks-cell footer-muted-label">Half-Yearly Total</td>
+                              <td className="marks-cell bold-cell">
+                                {reportData.totalHySum !== null ? (
+                                  <><strong className="mark-val">{reportData.totalHySum}</strong> <span className="sub-max-label">/ {reportData.totalHyMax}</span></>
+                                ) : (
+                                  <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {reportData.totalHyMax}</span></>
+                                )}
+                              </td>
+                              <td colSpan="2" className="marks-cell footer-muted-label">Yearly Total</td>
+                              <td className="marks-cell bold-cell">
+                                {reportData.totalYrSum !== null ? (
+                                  <><strong className="mark-val">{reportData.totalYrSum}</strong> <span className="sub-max-label">/ {reportData.totalYrMax}</span></>
+                                ) : (
+                                  <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {reportData.totalYrMax}</span></>
+                                )}
+                              </td>
+                              <td className="marks-cell bold-cell">
+                                {reportData.hasExams && reportData.totalObtained !== null ? (
+                                  <><strong className="mark-val">{reportData.totalObtained}</strong> <span className="sub-max-label">/ {reportData.totalConductedMax}</span></>
+                                ) : (
+                                  <><span className="empty-cell-dash">—</span> <span className="sub-max-label">/ {reportData.maxMarks}</span></>
+                                )}
+                              </td>
+                            </tr>
+                          </tfoot>
                         </table>
                       </div>
 
@@ -1440,8 +1609,10 @@ export default function Progress() {
                             {reportData.subjectsData.map((sub, idx) => (
                               <tr key={idx}>
                                 <td className="subject-name-cell">
-                                  {renderSubjectIcon(sub.name)}
-                                  <span className="subject-title-text">{sub.name}</span>
+                                  <div className="subject-cell-inner">
+                                    {renderSubjectIcon(sub.name)}
+                                    <span className="subject-title-text">{sub.name}</span>
+                                  </div>
                                 </td>
                                 <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
                                 <td className="grade-cell">{reportData.hasMarks ? reportData.grade : ''}</td>
@@ -1468,7 +1639,7 @@ export default function Progress() {
                               <tbody>
                                 <tr>
                                   <td className="g-cell-bold">A+</td>
-                                  <td>90% and above</td>
+                                  <td>90% &amp; above</td>
                                   <td>Outstanding</td>
                                 </tr>
                                 <tr>
@@ -1477,19 +1648,24 @@ export default function Progress() {
                                   <td>Excellent</td>
                                 </tr>
                                 <tr>
-                                  <td className="g-cell-bold">B+</td>
+                                  <td className="g-cell-bold">B</td>
                                   <td>60% – 74%</td>
                                   <td>Very Good</td>
                                 </tr>
                                 <tr>
-                                  <td className="g-cell-bold">B</td>
+                                  <td className="g-cell-bold">C</td>
                                   <td>45% – 59%</td>
                                   <td>Good</td>
                                 </tr>
                                 <tr>
-                                  <td className="g-cell-bold">C</td>
-                                  <td>Below 45%</td>
-                                  <td>Needs Improvement</td>
+                                  <td className="g-cell-bold">D</td>
+                                  <td>33% – 44%</td>
+                                  <td>Satisfactory</td>
+                                </tr>
+                                <tr>
+                                  <td className="g-cell-bold">F</td>
+                                  <td>Below 33%</td>
+                                  <td>Needs Support</td>
                                 </tr>
                               </tbody>
                             </table>
@@ -1608,12 +1784,21 @@ export default function Progress() {
               <div className="marksheet-download-action-bar">
                 <div className="download-action-buttons">
                   <button
+                    className="btn-download-locked"
+                    onClick={handleDownloadPdf}
+                    disabled={exportingPdf}
+                    type="button"
+                  >
+                    <i className={`fas ${exportingPdf ? 'fa-spinner fa-spin' : 'fa-download'}`}></i>
+                    <span>{exportingPdf ? 'Generating A4 PDF...' : 'Download PDF (A4)'}</span>
+                  </button>
+                  <button
                     className="btn-print-preview"
                     onClick={handlePrint}
                     type="button"
                   >
-                    <i className="fas fa-file-pdf"></i>
-                    <span>Save Marksheet (A4)</span>
+                    <i className="fas fa-print"></i>
+                    <span>Print / Save A4 PDF</span>
                   </button>
                   {currentClassObj?.majorTestPdf && (
                     <a
