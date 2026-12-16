@@ -133,11 +133,6 @@ export default function Home() {
             animation: 'pulse-glow 3s ease-in-out infinite'
           }}>
             <span>📅 Session 2026-27</span>
-            <span>•</span>
-            <Link to="/progress" style={{ color: '#fde047', textDecoration: 'none', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <span>📝 October Major Test Results Out!</span>
-              <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
-            </Link>
           </div>
         </motion.div>
       </section>
