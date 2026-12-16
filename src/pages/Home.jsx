@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import SchoolReels from '../components/SchoolReels';
 import '../css/main.css';
 import '../css/hero.css';
 import '../css/home.css';
@@ -300,6 +301,8 @@ export default function Home() {
               </motion.article>
             ))}
           </motion.div>
+          {/* School Instagram Reels Showcase */}
+          <SchoolReels />
         </div>
       </section>
 

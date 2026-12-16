@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Lightbox from '../components/Lightbox';
+import SchoolReels from '../components/SchoolReels';
 import '../css/main.css';
 import '../css/gallery.css';
 
@@ -250,6 +251,9 @@ export default function Gallery() {
             </motion.div>
           )}
         </div>
+
+        {/* School Reels Showcase */}
+        <SchoolReels />
       </section>
 
       <Lightbox
