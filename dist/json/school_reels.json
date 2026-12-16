@@ -1,0 +1,84 @@
+{
+  "reels": [
+    {
+      "id": "reel-01",
+      "code": "Dg9elB3SQLO",
+      "title": "Learning with Fun",
+      "subtitle": "Play Time & School Activities",
+      "duration": "0:27",
+      "video": "/video/reels/reel-01.mp4",
+      "poster": "/video/reels/reel-01.webp",
+      "instagramUrl": "https://www.instagram.com/reel/Dg9elB3SQLO/"
+    },
+    {
+      "id": "reel-02",
+      "code": "Dg30JZ4ST94",
+      "title": "Thought of the Day",
+      "subtitle": "Dindayal Suthar • Morning Assembly",
+      "duration": "0:13",
+      "video": "/video/reels/reel-02.mp4",
+      "poster": "/video/reels/reel-02.webp",
+      "instagramUrl": "https://www.instagram.com/reel/Dg30JZ4ST94/"
+    },
+    {
+      "id": "reel-03",
+      "code": "DgP9bhlTBJx",
+      "title": "Yoga Session",
+      "subtitle": "Sharwan Ji • Healthy Mind & Body",
+      "duration": "0:35",
+      "video": "/video/reels/reel-03.mp4",
+      "poster": "/video/reels/reel-03.webp",
+      "instagramUrl": "https://www.instagram.com/reel/DgP9bhlTBJx/"
+    },
+    {
+      "id": "reel-04",
+      "code": "DgMHD6aT8fb",
+      "title": "Half-Yearly Exam 2026-27",
+      "subtitle": "Students Writing Examination",
+      "duration": "0:37",
+      "video": "/video/reels/reel-04.mp4",
+      "poster": "/video/reels/reel-04.webp",
+      "instagramUrl": "https://www.instagram.com/reel/DgMHD6aT8fb/"
+    },
+    {
+      "id": "reel-05",
+      "code": "Df9HWx4veGa",
+      "title": "Campus Play Time",
+      "subtitle": "Sports & Outdoor Joy",
+      "duration": "0:40",
+      "video": "/video/reels/reel-05.mp4",
+      "poster": "/video/reels/reel-05.webp",
+      "instagramUrl": "https://www.instagram.com/reel/Df9HWx4veGa/"
+    },
+    {
+      "id": "reel-06",
+      "code": "Df6h8iuvtr2",
+      "title": "Student Paintings",
+      "subtitle": "Art & Creativity Showcase",
+      "duration": "1:45",
+      "video": "/video/reels/reel-06.mp4",
+      "poster": "/video/reels/reel-06.webp",
+      "instagramUrl": "https://www.instagram.com/reel/Df6h8iuvtr2/"
+    },
+    {
+      "id": "reel-07",
+      "code": "DewpNmUT4Rg",
+      "title": "Morning Motivation",
+      "subtitle": "Assembly Thought Presentation",
+      "duration": "0:19",
+      "video": "/video/reels/reel-07.mp4",
+      "poster": "/video/reels/reel-07.webp",
+      "instagramUrl": "https://www.instagram.com/reel/DewpNmUT4Rg/"
+    },
+    {
+      "id": "reel-08",
+      "code": "DeTRAz6zpG1",
+      "title": "Daily Thought Assembly",
+      "subtitle": "Confidence & Public Speaking",
+      "duration": "0:20",
+      "video": "/video/reels/reel-08.mp4",
+      "poster": "/video/reels/reel-08.webp",
+      "instagramUrl": "https://www.instagram.com/reel/DeTRAz6zpG1/"
+    }
+  ]
+}
