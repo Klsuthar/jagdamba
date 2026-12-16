@@ -1739,12 +1739,12 @@
 
 #printableMarksheet.pdf-export-a4 .academic-exam-table th.subject-col-header,
 #printableMarksheet.pdf-export-a4 .academic-exam-table td.subject-name-cell {
-  width: 19% !important;
+  width: 21% !important;
   min-width: 0 !important;
 }
 
 #printableMarksheet.pdf-export-a4 .academic-exam-table th.grand-total-th {
-  width: 15% !important;
+  width: 13% !important;
   font-size: 0.6rem !important;
 }
 
@@ -2142,13 +2142,14 @@
     max-height: 290mm !important;
     min-height: 290mm !important;
     margin: 0 !important;
-    padding: 3mm 4.5mm 2.5mm 4.5mm !important;
+    padding: 4mm 4.5mm 3.5mm 4.5mm !important;
     border: 2.2px solid #0c2d6b !important;
     border-radius: 6px !important;
     box-sizing: border-box !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
+    gap: 1.6mm !important;
     background: #ffffff !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
@@ -2297,14 +2298,14 @@
 
   /* Section Bars */
   .marksheet-section-title-bar {
-    font-size: 0.62rem !important;
-    padding: 1.2px 5px !important;
-    margin-top: 0.8mm !important;
-    margin-bottom: 0.4mm !important;
+    font-size: 0.64rem !important;
+    padding: 2.5px 6px !important;
+    margin-top: 1.5mm !important;
+    margin-bottom: 0 !important;
   }
 
   .marksheet-section-title-bar.formative-bar {
-    margin-top: 0.8mm !important;
+    margin-top: 1.5mm !important;
   }
 
   /* 3. Tables */
@@ -2317,7 +2318,7 @@
   }
 
   .marksheet-table {
-    font-size: 0.62rem !important;
+    font-size: 0.64rem !important;
     border: 1.2px solid #0c2d6b !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -2328,46 +2329,47 @@
   .marksheet-table th,
   .marksheet-table td {
     border: 1px solid #0c2d6b !important;
-    padding: 2px 2.5px !important;
+    padding: 2.8px 2.5px !important;
     word-break: normal !important;
     overflow: visible !important;
   }
 
   .tests-table thead tr.main-header-row th {
     font-size: 0.6rem !important;
-    padding: 1.2px 2px !important;
+    padding: 2.5px 2px !important;
   }
 
   .tests-table th.subject-col-header,
   .tests-table td.subject-name-cell {
-    width: 26% !important;
+    width: 28% !important;
     min-width: 0 !important;
   }
 
   .academic-exam-table thead tr.main-header-row th {
     font-size: 0.6rem !important;
-    padding: 1.5px 2px !important;
+    padding: 2.5px 2px !important;
   }
 
   .academic-exam-table thead tr.sub-header-row th {
-    font-size: 0.54rem !important;
-    padding: 0.8px 1px !important;
+    font-size: 0.52rem !important;
+    padding: 2px 1px !important;
+    white-space: nowrap !important;
   }
 
   .academic-exam-table th.subject-col-header,
   .academic-exam-table td.subject-name-cell {
-    width: 19% !important;
+    width: 22% !important;
     min-width: 0 !important;
   }
 
   .academic-exam-table th.grand-total-th {
-    width: 15% !important;
-    font-size: 0.54rem !important;
+    width: 13% !important;
+    font-size: 0.52rem !important;
   }
 
   .formative-eval-table th.subject-col-header,
   .formative-eval-table td.subject-name-cell {
-    width: 24% !important;
+    width: 25% !important;
     min-width: 0 !important;
   }
 
@@ -2465,8 +2467,8 @@
     display: flex !important;
     align-items: flex-end !important;
     justify-content: space-between !important;
-    margin-top: 0.8mm !important;
-    padding-top: 0 !important;
+    margin-top: auto !important;
+    padding-top: 2mm !important;
   }
 
   .sig-action-area {

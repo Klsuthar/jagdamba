@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'jagdamba-v13';
+const CACHE_VERSION = 'jagdamba-v14';
 const IMAGE_CACHE_NAME = 'jagdamba-images-v1';
 const STATIC_CACHE_NAME = `jagdamba-static-${CACHE_VERSION}`;
 
