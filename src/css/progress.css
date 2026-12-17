@@ -2785,7 +2785,8 @@
   background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
   border-radius: 18px;
   padding: 1.35rem 1.65rem;
-  margin-bottom: 2rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0;
   color: #ffffff;
   display: flex;
   align-items: center;

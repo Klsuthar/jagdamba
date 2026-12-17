@@ -425,19 +425,75 @@ export default function Progress() {
   const [showDownloadNotice, setShowDownloadNotice] = useState(false);
   const [exportingPdf, setExportingPdf] = useState(false);
 
-  // Derive Current Selected Class & Student from URL
-  const selectedClassKey = classParam || null;
+  // Normalize & validate ?class=... query param against supported classes
+  const validClassKey = useMemo(() => {
+    if (!classParam) return null;
+    const raw = classParam.trim();
+    const direct = CLASSES_DATA.find(c => c.key.toLowerCase() === raw.toLowerCase());
+    if (direct) return direct.key;
+    const numMatch = raw.match(/^(?:class[-_\s]*)?([1-5])(?:st|nd|rd|th)?$/i);
+    if (numMatch) {
+      const byNum = CLASSES_DATA.find(c => String(c.number) === numMatch[1]);
+      if (byNum) return byNum.key;
+    }
+    return null;
+  }, [classParam]);
 
   const selectedStudent = useMemo(() => {
     if (!studentParam || allStudents.length === 0) return null;
-    return allStudents.find(s => s.id === studentParam || String(s.rollNo) === studentParam) || null;
-  }, [studentParam, allStudents]);
+    const target = studentParam.trim();
+    const targetLower = target.toLowerCase();
+
+    // 1. Exact ID match inside the requested class (or across all classes if class is missing/invalid)
+    const idMatches = allStudents.filter(s => s.id.toLowerCase() === targetLower);
+    if (idMatches.length > 0) {
+      return (validClassKey && idMatches.find(s => s.classKey === validClassKey)) || idMatches[0];
+    }
+
+    // 2. Roll-number fallback scoped strictly to the requested class
+    if (validClassKey && /^\d+$/.test(target)) {
+      const rollNum = Number(target);
+      return allStudents.find(s => s.classKey === validClassKey && s.rollNo === rollNum) || null;
+    }
+
+    return null;
+  }, [studentParam, allStudents, validClassKey]);
+
+  const selectedClassKey = selectedStudent?.classKey || validClassKey || null;
+
+  // Redirect gracefully when URL has unknown class, missing/changed student, or non-canonical params
+  useEffect(() => {
+    if (loading) return;
+
+    if (classParam && !validClassKey && !selectedStudent) {
+      setSearchParams({}, { replace: true });
+      return;
+    }
+
+    if (allStudents.length > 0 && studentParam && !selectedStudent) {
+      if (validClassKey) {
+        setSearchParams({ class: validClassKey }, { replace: true });
+      } else {
+        setSearchParams({}, { replace: true });
+      }
+      return;
+    }
+
+    if (selectedStudent && (classParam !== selectedStudent.classKey || studentParam !== selectedStudent.id)) {
+      setSearchParams({ class: selectedStudent.classKey, student: selectedStudent.id }, { replace: true });
+      return;
+    }
+
+    if (validClassKey && !studentParam && classParam !== validClassKey) {
+      setSearchParams({ class: validClassKey }, { replace: true });
+    }
+  }, [loading, allStudents.length, classParam, validClassKey, studentParam, selectedStudent, setSearchParams]);
 
   const currentStep = useMemo(() => {
     if (studentParam && selectedStudent) return 'marksheet';
-    if (classParam) return 'students';
+    if (selectedClassKey) return 'students';
     return 'classes';
-  }, [studentParam, selectedStudent, classParam]);
+  }, [studentParam, selectedStudent, selectedClassKey]);
 
   // Load student lists & exam results dynamically from JSON files
   useEffect(() => {
@@ -736,46 +792,6 @@ export default function Progress() {
                 </p>
               </div>
 
-              {/* Major Test Overview & UKG Download Card */}
-              <div className="portal-test-overview-card">
-                <div className="test-overview-info">
-                  <div className="test-overview-badge">
-                    <span className="live-pulse"></span>
-                    <i className="fas fa-file-invoice"></i>
-                    <span>MAJOR TEST REPORT CARDS • SESSION 2026-27</span>
-                  </div>
-                  <h2 className="test-overview-title">
-                    Official October (Latest) & September Report Cards
-                  </h2>
-                  <p className="test-overview-desc">
-                    Printable 8-per-page colored cards with student photos, subject marks, percentage, and ranks. Select your class below to open October or September test PDFs.
-                  </p>
-                </div>
-                <div className="test-overview-ukg-actions">
-                  <span className="ukg-label">UKG Class:</span>
-                  <a
-                    href={UKG_PDFS.reportCards}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ukg-quick-btn cards"
-                    title="Download UKG October Report Cards PDF"
-                  >
-                    <i className="fas fa-file-pdf"></i>
-                    <span>UKG Report Cards (Oct)</span>
-                  </a>
-                  <a
-                    href={UKG_PDFS.simpleList}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ukg-quick-btn list"
-                    title="Download UKG October Summary List PDF"
-                  >
-                    <i className="fas fa-list-ol"></i>
-                    <span>UKG Summary List</span>
-                  </a>
-                </div>
-              </div>
-
               {loading ? (
                 <div className="portal-empty-state">
                   <i className="fas fa-spinner fa-spin portal-empty-icon"></i>
@@ -830,42 +846,52 @@ export default function Progress() {
                             <span>Open {cls.name} Students</span>
                             <i className="fas fa-arrow-right"></i>
                           </button>
-                          
-                          <div className="class-card-pdf-grid">
-                            {cls.majorTestPdf && (
-                              <a
-                                href={cls.majorTestPdf}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="class-pdf-btn oct"
-                                onClick={(e) => e.stopPropagation()}
-                                title={`Open ${cls.name} October Major Test PDF`}
-                              >
-                                <i className="fas fa-file-pdf"></i>
-                                <span>Oct Test PDF</span>
-                                <span className="pdf-tag-new">NEW</span>
-                              </a>
-                            )}
-                            {cls.septemberMajorTestPdf && (
-                              <a
-                                href={cls.septemberMajorTestPdf}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="class-pdf-btn sep"
-                                onClick={(e) => e.stopPropagation()}
-                                title={`Open ${cls.name} September Major Test PDF`}
-                              >
-                                <i className="fas fa-file-pdf"></i>
-                                <span>Sep Test PDF</span>
-                              </a>
-                            )}
-                          </div>
                         </div>
                       </motion.div>
                     );
                   })}
                 </div>
               )}
+
+              {/* Major Test Overview & UKG Download Card (Bottom) */}
+              <div className="portal-test-overview-card">
+                <div className="test-overview-info">
+                  <div className="test-overview-badge">
+                    <span className="live-pulse"></span>
+                    <i className="fas fa-file-invoice"></i>
+                    <span>MAJOR TEST REPORT CARDS • SESSION 2026-27</span>
+                  </div>
+                  <h2 className="test-overview-title">
+                    Official October (Latest) & September Report Cards
+                  </h2>
+                  <p className="test-overview-desc">
+                    Printable 8-per-page colored cards with student photos, subject marks, percentage, and ranks. Select a class above for class reports or download UKG PDFs here.
+                  </p>
+                </div>
+                <div className="test-overview-ukg-actions">
+                  <span className="ukg-label">UKG Class:</span>
+                  <a
+                    href={UKG_PDFS.reportCards}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ukg-quick-btn cards"
+                    title="Download UKG October Report Cards PDF"
+                  >
+                    <i className="fas fa-file-pdf"></i>
+                    <span>UKG Report Cards (Oct)</span>
+                  </a>
+                  <a
+                    href={UKG_PDFS.simpleList}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ukg-quick-btn list"
+                    title="Download UKG October Summary List PDF"
+                  >
+                    <i className="fas fa-list-ol"></i>
+                    <span>UKG Summary List</span>
+                  </a>
+                </div>
+              </div>
             </motion.div>
           )}
 

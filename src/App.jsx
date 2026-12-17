@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Import CSS stylesheets
@@ -41,6 +41,20 @@ function PageWrapper({ children }) {
       {children}
     </motion.div>
   );
+}
+
+function ProgressFallbackRedirect() {
+  const location = useLocation();
+  const subpath = location.pathname.replace(/^\/progress\/?/i, '');
+  const match = subpath.match(/class[-_\s]*([1-5])\b/i);
+  const params = new URLSearchParams(location.search);
+
+  if (match && !params.get('class')) {
+    params.set('class', `class${match[1]}`);
+  }
+
+  const query = params.toString();
+  return <Navigate to={query ? `/progress?${query}` : '/progress'} replace />;
 }
 
 function AppContent() {
@@ -85,11 +99,13 @@ function AppContent() {
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
           <Route path="/gallery" element={<PageWrapper><Gallery /></PageWrapper>} />
           <Route path="/progress" element={<PageWrapper><Progress /></PageWrapper>} />
+          <Route path="/progress/*" element={<ProgressFallbackRedirect />} />
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
           <Route path="/weekly-test" element={<WeeklyTestGenerator />} />
           <Route path="/admin" element={<PageWrapper><Login /></PageWrapper>} />
           <Route path="/admin/dashboard" element={<PageWrapper><Dashboard /></PageWrapper>} />
           <Route path="/admin/weekly-test" element={<WeeklyTestGenerator />} />
+          <Route path="*" element={<Navigate to="/progress" replace />} />
         </Routes>
       </AnimatePresence>
 

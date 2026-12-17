@@ -114,8 +114,8 @@
   {
     "roll_no": 9,
     "student_name": "KISHAN",
-    "hindi_written": null,
-    "hindi_oral": null,
+    "hindi_written": 27,
+    "hindi_oral": 16,
     "english_written": 27,
     "english_oral": 19,
     "mathematics_written": 42,
@@ -142,16 +142,16 @@
   {
     "roll_no": 11,
     "student_name": "RIYANS PAL",
-    "hindi_written": null,
-    "hindi_oral": null,
-    "english_written": null,
-    "english_oral": null,
+    "hindi_written": 28,
+    "hindi_oral": 16,
+    "english_written": 32,
+    "english_oral": 18,
     "mathematics_written": 46,
     "mathematics_oral": 19,
     "maths_written": 46,
     "maths_oral": 19,
-    "evs_written": null,
-    "evs_oral": null
+    "evs_written": 27,
+    "evs_oral": 18
   },
   {
     "roll_no": 12,
@@ -184,7 +184,7 @@
   {
     "roll_no": 14,
     "student_name": "YUVRAJ SINGH",
-    "hindi_written": null,
+    "hindi_written": 22,
     "hindi_oral": 15,
     "english_written": 43,
     "english_oral": 20,
@@ -269,7 +269,7 @@
     "roll_no": 20,
     "student_name": "NIHARIKA",
     "hindi_written": 43,
-    "hindi_oral": null,
+    "hindi_oral": 19,
     "english_written": 36,
     "english_oral": 19,
     "mathematics_written": 50,
