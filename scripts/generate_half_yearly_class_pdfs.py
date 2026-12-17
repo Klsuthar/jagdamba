@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JSON_DIR = ROOT / "public" / "json"
 STUDENTS_IMG_DIR = ROOT / "public" / "images" / "students"
 LOGO_PATH = ROOT / "public" / "images" / "logo.png"
-OUT_DIR = ROOT / "Result"
+OUT_DIR = ROOT / "Result" / "half_yearly"
 BASE_SITE_URL = "https://shree-jagdamba.web.app"
 
 NAVY = colors.HexColor("#0f2854")
@@ -58,6 +58,18 @@ PHOTO_CLASS_CONFIGS = [
             {"key": "hindi", "label": "Hindi", "w_max": 35, "o_max": 35},
             {"key": "english", "label": "English", "w_max": 35, "o_max": 35},
             {"key": "mathematics", "label": "Mathematics", "w_max": 35, "o_max": 35},
+        ],
+    },
+    {
+        "class_num": 2,
+        "class_label": "Class 2nd",
+        "title_upper": "CLASS 2ND",
+        "out_pdf": OUT_DIR / "Class_2nd_Half_Yearly_Photo_Cards_2026-27.pdf",
+        "subjects": [
+            {"key": "hindi", "label": "Hindi", "w_max": 35, "o_max": 35},
+            {"key": "english", "label": "English", "w_max": 35, "o_max": 35},
+            {"key": "mathematics", "label": "Mathematics", "w_max": 35, "o_max": 35},
+            {"key": "evs", "label": "EVS", "w_max": 35, "o_max": 35},
         ],
     },
     {
@@ -334,19 +346,14 @@ def draw_student_card(c: canvas.Canvas, card: dict, x: float, y_bot: float, w: f
         name_size = 7.5
     c.setFillColor(SLATE_900)
     c.setFont("Helvetica-Bold", name_size)
-    c.drawString(info_x, y_top - hdr_h - 16.5, name)
+    c.drawString(info_x, y_top - hdr_h - 21.0, name)
 
     c.setFillColor(SLATE_700)
-    c.setFont("Helvetica-Bold", 7.4)
-    c.drawString(info_x, y_top - hdr_h - 28.0, f"Roll No: {card['roll_no']:02d}   |   {card['class_label']}")
+    c.setFont("Helvetica-Bold", 7.6)
+    c.drawString(info_x, y_top - hdr_h - 34.5, f"Roll No: {card['roll_no']:02d}   |   {card['class_label']}")
 
-    c.setFillColor(SLATE_500)
-    c.setFont("Helvetica", 7.0)
-    father_txt = f"Father: {card['father_name']}" if card["father_name"] else ""
-    c.drawString(info_x, y_top - hdr_h - 38.8, father_txt[:34])
-
-    pill_y = photo_y + 1.5
-    pill_h = 18.0
+    pill_y = photo_y + 3.5
+    pill_h = 19.0
     pill1_w = (info_w - 6.0) * 0.50
     pill2_w = (info_w - 6.0) * 0.50
 
@@ -357,7 +364,7 @@ def draw_student_card(c: canvas.Canvas, card: dict, x: float, y_bot: float, w: f
     c.setFillColor(INDIGO)
     c.setFont("Helvetica-Bold", 7.6)
     tot_str = f"Total: {card['grand_total']}/{card['max_total']}" if card["grand_total"] is not None else "Total: Absent"
-    c.drawCentredString(info_x + pill1_w / 2.0, pill_y + 5.8, tot_str)
+    c.drawCentredString(info_x + pill1_w / 2.0, pill_y + 6.3, tot_str)
 
     pct = card["pct"]
     if pct is None:
@@ -375,7 +382,7 @@ def draw_student_card(c: canvas.Canvas, card: dict, x: float, y_bot: float, w: f
     c.roundRect(info_x + pill1_w + 6.0, pill_y, pill2_w, pill_h, 4, stroke=1, fill=1)
     c.setFillColor(pill2_fg)
     c.setFont("Helvetica-Bold", 7.6)
-    c.drawCentredString(info_x + pill1_w + 6.0 + pill2_w / 2.0, pill_y + 5.8, pct_str)
+    c.drawCentredString(info_x + pill1_w + 6.0 + pill2_w / 2.0, pill_y + 6.3, pct_str)
 
     # Subject-wise Marks Table
     tbl_x = x + pad_x
